@@ -1,0 +1,13 @@
+{
+  "id": "kohs_fps",
+  "name": "FPS & Totems",
+  "version": "1.0",
+  "author": "KoHs",
+  "description": "An FPS counter and your totems in a corner: the example mod of the KoHs API.",
+  "api": 1,
+  "main": "main.rhai",
+  "options": [
+    { "id": "corner", "name": "Corner", "type": "choice", "choices": ["Top left", "Top right", "Bottom left", "Bottom right"], "default": 1 },
+    { "id": "totems", "name": "Count totems", "type": "toggle", "default": true }
+  ]
+}

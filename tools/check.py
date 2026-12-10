@@ -1,0 +1,100 @@
+"""Checks every mod in mods/ the way the KoHs Bedrock client reads them, and that index.json and the
+packs match the sources. The pull request check runs it; run it before you send yours:
+
+    py -3 tools/check.py
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+import zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ID = re.compile(r"^[a-z0-9_]{3,40}$")
+MAX_TOTAL = 4 << 20
+MAX_FILES = 256
+KINDS = {"toggle", "color", "choice", "slider", "number"}
+
+
+def fail(problems, where, what):
+    problems.append(f"{where}: {what}")
+
+
+def check_mod(folder, problems, ids):
+    where = f"mods/{folder}"
+    path = os.path.join(ROOT, "mods", folder)
+    try:
+        with open(os.path.join(path, "manifest.json"), encoding="utf-8-sig") as f:
+            m = json.load(f)
+    except (OSError, ValueError) as e:
+        fail(problems, where, f"manifest.json does not read ({e})")
+        return None
+    mod_id = m.get("id", "")
+    if not ID.match(mod_id):
+        fail(problems, where, "id must be 3-40 of a-z, 0-9 and _")
+    if mod_id in ids:
+        fail(problems, where, f"id {mod_id} is taken by {ids[mod_id]}")
+    ids[mod_id] = where
+    for key in ("name", "version", "author", "description"):
+        if not str(m.get(key, "")).strip():
+            fail(problems, where, f"manifest.json needs a {key}")
+    if m.get("api") != 1:
+        fail(problems, where, "api must be 1 (KoHs API 1)")
+    main = m.get("main", "main.rhai")
+    if not os.path.isfile(os.path.join(path, main)):
+        fail(problems, where, f"its script {main} is missing")
+    for opt in m.get("options", []):
+        if not ID.match(str(opt.get("id", ""))):
+            fail(problems, where, f"option {opt.get('id')!r}: ids are a-z, 0-9 and _")
+        kind = opt.get("type")
+        if kind is not None and kind not in KINDS:
+            fail(problems, where, f"option {opt.get('id')}: type must be toggle, choice, slider, number or color")
+    total, count = 0, 0
+    for base, _, files in os.walk(path):
+        for name in files:
+            count += 1
+            total += os.path.getsize(os.path.join(base, name))
+    if total > MAX_TOTAL or count > MAX_FILES:
+        fail(problems, where, f"{count} files, {total // 1024} KiB: the client takes 256 files and 4 MB at most")
+    return m
+
+
+def main():
+    problems, ids = [], {}
+    folders = sorted(f for f in os.listdir(os.path.join(ROOT, "mods")) if os.path.isdir(os.path.join(ROOT, "mods", f)))
+    manifests = {f: check_mod(f, problems, ids) for f in folders}
+    try:
+        with open(os.path.join(ROOT, "index.json"), encoding="utf-8") as f:
+            index = json.load(f)
+    except (OSError, ValueError) as e:
+        problems.append(f"index.json does not read ({e}): run tools/build-index.py")
+        index = {"mods": []}
+    listed = {e.get("source"): e for e in index.get("mods", [])}
+    for folder, m in manifests.items():
+        entry = listed.get(f"mods/{folder}")
+        if not entry or not m:
+            problems.append(f"mods/{folder} is not in index.json: run tools/build-index.py")
+            continue
+        if entry.get("version") != m.get("version") or entry.get("id") != m.get("id"):
+            problems.append(f"index.json is out of date for mods/{folder}: run tools/build-index.py")
+        pack = os.path.join(ROOT, entry.get("file", ""))
+        try:
+            with open(pack, "rb") as f:
+                data = f.read()
+            if hashlib.sha256(data).hexdigest() != entry.get("sha256"):
+                problems.append(f"{entry.get('file')} does not match index.json: run tools/build-index.py")
+            with zipfile.ZipFile(pack) as z:
+                inside = json.loads(z.read("manifest.json").decode("utf-8-sig"))
+            if inside.get("version") != m.get("version"):
+                problems.append(f"{entry.get('file')} was packed from an older version: run tools/build-index.py")
+        except (OSError, KeyError, ValueError, zipfile.BadZipFile) as e:
+            problems.append(f"{entry.get('file')}: {e}")
+    for line in problems:
+        print("problem:", line)
+    print(f"{len(folders)} mods checked, {len(problems)} problems")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

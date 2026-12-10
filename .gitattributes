@@ -1,0 +1,7 @@
+*.kohsmod binary
+*.wav binary
+*.ogg binary
+*.json text eol=lf
+*.rhai text eol=lf
+*.md text eol=lf
+*.py text eol=lf

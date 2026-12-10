@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "mods": [
+    {
+      "id": "kohs_fps",
+      "name": "FPS & Totems",
+      "version": "1.0",
+      "author": "KoHs",
+      "description": "An FPS counter and your totems in a corner: the example mod of the KoHs API.",
+      "api": 1,
+      "source": "mods/fps-totems",
+      "file": "packs/fps-totems.kohsmod",
+      "size": 1080,
+      "sha256": "7cb6dd8c515f5eacba102cd5b45b22a3bd234f32b949316ad04cc6a6d439d4e1"
+    },
+    {
+      "id": "kohs_crystal_tweaks",
+      "name": "KoHs Crystal Tweaks",
+      "version": "1.0",
+      "author": "KoHs",
+      "description": "El cristal del End a tu gusto: el color de sus tres capas, su brillo y el sonido de su explosión, sin paquete de recursos.",
+      "api": 1,
+      "source": "mods/kohs-crystal-tweaks",
+      "file": "packs/kohs-crystal-tweaks.kohsmod",
+      "size": 703512,
+      "sha256": "0b12694dc9d58b0a91fab88c1e37a1ed694b5d81937e601d4cfcfa01cc215bf7"
+    },
+    {
+      "id": "kohs_inventory_tweaks",
+      "name": "KoHs Inventory Tweaks",
+      "version": "1.2",
+      "author": "KoHs",
+      "description": "El inventario y los contenedores a tu gusto: su tamaño, el color de sus paneles y casillas y una placa con su nombre, al instante.",
+      "api": 1,
+      "source": "mods/kohs-inventory-tweaks",
+      "file": "packs/kohs-inventory-tweaks.kohsmod",
+      "size": 4287,
+      "sha256": "a35c54740413b61efde8c13684864bc177a08ffc45fc5be9863f6c08ea2c350f"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "kohs_inventory_tweaks",
+  "name": "KoHs Inventory Tweaks",
+  "version": "1.2",
+  "author": "KoHs",
+  "description": "El inventario y los contenedores a tu gusto: su tamaño, el color de sus paneles y casillas y una placa con su nombre, al instante.",
+  "api": 1,
+  "main": "main.rhai",
+  "options": [
+    { "id": "scale", "name": "Tamaño", "min": 50, "max": 200, "step": 5, "default": 100, "hint": "en porcentaje: el inventario y los contenedores crecen o encogen al momento, y cada casilla queda donde haces clic" },
+    { "id": "tint", "name": "Colorear el inventario", "type": "toggle", "default": true, "hint": "los paneles y las casillas del color que elijas; los objetos se ven como siempre" },
+    { "id": "custom", "name": "Color", "type": "color", "default": "#B45CFF" },
+    { "id": "strength", "name": "Intensidad", "min": 10, "max": 100, "step": 5, "default": 70 },
+    { "id": "label", "name": "Nombre del contenedor", "type": "toggle", "default": true, "hint": "una placa arriba con lo que abriste: cofre, horno, tolva..." }
+  ]
+}

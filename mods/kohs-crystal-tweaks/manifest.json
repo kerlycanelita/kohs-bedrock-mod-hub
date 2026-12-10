@@ -1,0 +1,20 @@
+{
+  "id": "kohs_crystal_tweaks",
+  "name": "KoHs Crystal Tweaks",
+  "version": "1.0",
+  "author": "KoHs",
+  "description": "El cristal del End a tu gusto: el color de sus tres capas, su brillo y el sonido de su explosión, sin paquete de recursos.",
+  "api": 1,
+  "main": "main.rhai",
+  "options": [
+    { "id": "tint", "name": "Colorear el cristal", "type": "toggle", "default": true },
+    { "id": "core", "name": "Color del núcleo", "type": "color", "default": "#C74EBD" },
+    { "id": "inner", "name": "Color del vidrio interior", "type": "color", "default": "#8932B8" },
+    { "id": "outer", "name": "Color del vidrio exterior", "type": "color", "default": "#F9FFFE" },
+    { "id": "cover", "name": "Intensidad del color", "min": 10, "max": 100, "step": 5, "default": 80 },
+    { "id": "glow", "name": "Fuerza del brillo", "min": 0, "max": 100, "step": 5, "default": 60 },
+    { "id": "glow_color", "name": "Color del brillo", "type": "color", "default": "#8932B8" },
+    { "id": "sound", "name": "Sonido de la explosión", "choices": ["Del juego", "Trueno", "Cristal roto", "Abismo"], "default": 0 },
+    { "id": "volume", "name": "Volumen de la explosión", "min": 10, "max": 100, "step": 5, "default": 100 }
+  ]
+}
