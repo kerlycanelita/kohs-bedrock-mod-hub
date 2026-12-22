@@ -1,18 +1,20 @@
 # Sharing a mod
 
-1. **Make it** with the [KoHs API docs](https://kerlycanelita.github.io/kohs-bedrock-mods/) and play it
+1. **Make it** with the [KoHs API](https://kerlycanelita.github.io/kohs-bedrock/api.html) and play it
    from your own mods folder (`%LOCALAPPDATA%\KoHs Bedrock\mods`).
 2. **Fork** this repository and put your mod's folder in `mods/` (its `manifest.json`, its script and
-   its sounds, nothing else). The folder's name is your mod's name in lowercase, with dashes.
-3. **Pack it and list it**: `py -3 tools/build-index.py` packs every mod into `packs/` and writes
+   its sounds and pictures, nothing else). The folder's name is your mod's name in lowercase, with
+   dashes.
+3. **Say what it brings** in `changes/<the same folder>/CHANGELOG.md` (see below).
+4. **Pack it and list it**: `py -3 tools/build-index.py` packs every mod into `packs/` and writes
    `index.json`.
-4. **Check it**: `py -3 tools/check.py` must say `0 problems`. The pull request runs the same check.
-5. **Add it to the table** in `README.md` and open the pull request, saying what the mod does and how
+5. **Check it**: `py -3 tools/check.py` must say `0 problems`. The pull request runs the same check.
+6. **Add it to the table** in `README.md` and open the pull request, saying what the mod does and how
    you tested it.
 
 ## What a mod here must be
 
-- **KoHs API 1**, with `id`, `name`, `version`, `author` and `description` in its manifest. Its `id`
+- **KoHs API 1 or 2**, with `id`, `name`, `version`, `author` and `description` in its manifest. Its `id`
   is unique in this hub (3 to 40 of `a-z`, `0-9` and `_`).
 - **Fair**: nothing that aims, clicks, moves, places, attacks or acts for the player, and nothing that
   sends what the player does anywhere. The API has no such calls; a mod that looks for a way around
@@ -25,5 +27,20 @@
 
 ## Updating your mod
 
-Change its files, raise its `version`, run `tools/build-index.py` and `tools/check.py`, and open a
-pull request.
+Change its files, raise its `version`, write what changed, run `tools/build-index.py` and
+`tools/check.py`, and open a pull request.
+
+Every player who has your mod sees **UPDATE** on its card, and pressing it opens what you wrote in
+`changes/<folder>/`:
+
+- `CHANGELOG.md` in English, and `CHANGELOG.es.md` in Spanish if you can. Each version goes under a
+  heading of its own, the newest first: `## 1.1 (2026-12-22)`. A player reads only the versions after
+  the one they have.
+- It is Markdown: headings, lists (and boxes to tick), **bold**, *italics*, ~~struck~~, `code`, quotes,
+  rules and pictures. A link shows its words only.
+- Pictures go in the same folder and are shown with `![what it is](picture.gif)`: PNG (not
+  interlaced), JPEG or GIF, moving ones too. **5 MB each at most**, 2048 pixels on a side, 16 for each
+  mod.
+
+The mod starts again in place with the player's options and what it had saved. If the new one does
+not start, the one they had goes on: try it on the version before yours.

@@ -11,31 +11,148 @@
       "source": "mods/fps-totems",
       "file": "packs/fps-totems.kohsmod",
       "size": 1080,
-      "sha256": "7cb6dd8c515f5eacba102cd5b45b22a3bd234f32b949316ad04cc6a6d439d4e1"
+      "sha256": "7cb6dd8c515f5eacba102cd5b45b22a3bd234f32b949316ad04cc6a6d439d4e1",
+      "content": "6f11b8ab24e9282349e1f631cabf70710651b5435b7794d2c6035fbae0398f28",
+      "notes": {
+        "en": {
+          "file": "changes/fps-totems/CHANGELOG.md",
+          "size": 129,
+          "sha256": "4bf2fb2fd018b2f063ac739e234818d50239368ee4dff11c4a96b5ee6d988369"
+        }
+      }
     },
     {
       "id": "kohs_crystal_tweaks",
       "name": "KoHs Crystal Tweaks",
-      "version": "1.0",
+      "version": "1.2",
       "author": "KoHs",
-      "description": "El cristal del End a tu gusto: el color de sus tres capas, su brillo y el sonido de su explosión, sin paquete de recursos.",
+      "description": "The end crystal your way: its three layers painted or solid, how it spins and floats, and the sound of its explosion. No resource pack.",
       "api": 1,
       "source": "mods/kohs-crystal-tweaks",
       "file": "packs/kohs-crystal-tweaks.kohsmod",
-      "size": 703512,
-      "sha256": "0b12694dc9d58b0a91fab88c1e37a1ed694b5d81937e601d4cfcfa01cc215bf7"
+      "size": 704266,
+      "sha256": "b69fde1c14406d44ef43d7f6e69aa97eeed429e18d90cc58d892683fc6dd6fd0",
+      "content": "b93eb97b43de5787b39fee71682c0c26dadf18919cbd2f530195c74a1342b819",
+      "description_es": "El cristal del End a tu gusto: sus tres capas pintadas sobre la textura o sólidas, cómo gira y flota, y el sonido de su explosión, sin paquete de recursos.",
+      "notes": {
+        "en": {
+          "file": "changes/kohs-crystal-tweaks/CHANGELOG.md",
+          "size": 627,
+          "sha256": "7b896e72b3dff201f20a6d29a76363b4c5b854ff7f9f2a3a293e968fa78ee625"
+        },
+        "es": {
+          "file": "changes/kohs-crystal-tweaks/CHANGELOG.es.md",
+          "size": 680,
+          "sha256": "57ccff635faf11c48cf0648463964817dea63227efe836ac5e153138bfc6b3c8"
+        }
+      },
+      "pictures": [
+        {
+          "file": "changes/kohs-crystal-tweaks/page.png",
+          "size": 45198,
+          "sha256": "04b912208b187c1db47a078c10aec6e4ad9500891aec51cd001cb0e873b5eb8d",
+          "width": 884,
+          "height": 389
+        },
+        {
+          "file": "changes/kohs-crystal-tweaks/page.es.png",
+          "size": 48040,
+          "sha256": "f688d3eef2941ca3fd475747a12d57abb4c1e915117974a94743b15bee207415",
+          "width": 884,
+          "height": 389
+        }
+      ]
+    },
+    {
+      "id": "kohs_death_effects",
+      "name": "KoHs Death Effects",
+      "version": "0.3",
+      "author": "KoHs",
+      "description": "The Java mod's Ragdoll in Bedrock: whoever dies falls loose, with their skin and armour. EXPERIMENTAL.",
+      "api": 2,
+      "source": "mods/kohs-death-effects",
+      "file": "packs/kohs-death-effects.kohsmod",
+      "size": 5650,
+      "sha256": "006e4c0c2d26701ded258dc22d81d995be0619f3cf7b708010401c50baaaea17",
+      "content": "a0a28660baf5b7dced5434ba4a164bc647acf2a955918993aefdfe634d906154",
+      "description_es": "El Ragdoll del mod de Java en Bedrock: quien muere cae suelto, con su skin y su armadura. EXPERIMENTAL.",
+      "notes": {
+        "en": {
+          "file": "changes/kohs-death-effects/CHANGELOG.md",
+          "size": 1055,
+          "sha256": "9b6c6eda294f5210f62a2de9b34db1e1d275994c969601fc4ea03e72c90678eb"
+        },
+        "es": {
+          "file": "changes/kohs-death-effects/CHANGELOG.es.md",
+          "size": 1103,
+          "sha256": "b94061b6c1c4836f20a48c3cfbb60730054c517e797b2e2d8d7cf9613e9608d0"
+        }
+      },
+      "pictures": [
+        {
+          "file": "changes/kohs-death-effects/ragdoll.gif",
+          "size": 347911,
+          "sha256": "20e5d33460d59453406ae40446392bc54c5fdf2bfa526e1d1c9af7308eb9eee5",
+          "width": 480,
+          "height": 270
+        },
+        {
+          "file": "changes/kohs-death-effects/page.png",
+          "size": 39236,
+          "sha256": "1fddd3d730a60b06fc76539c4eafea10d87b88084fb24279eba95e043f6b689d",
+          "width": 884,
+          "height": 389
+        },
+        {
+          "file": "changes/kohs-death-effects/page.es.png",
+          "size": 38899,
+          "sha256": "0d2c6c3842df4e8ccaec584e8fbbadba61a68c03b23f99dc35f6233aff09e6f7",
+          "width": 884,
+          "height": 389
+        }
+      ]
     },
     {
       "id": "kohs_inventory_tweaks",
       "name": "KoHs Inventory Tweaks",
-      "version": "1.2",
+      "version": "1.3",
       "author": "KoHs",
-      "description": "El inventario y los contenedores a tu gusto: su tamaño, el color de sus paneles y casillas y una placa con su nombre, al instante.",
+      "description": "The inventory and containers your way: their size, the colour painted over their panels and slots (never the items) and a plate with their name, at once.",
       "api": 1,
       "source": "mods/kohs-inventory-tweaks",
       "file": "packs/kohs-inventory-tweaks.kohsmod",
-      "size": 4287,
-      "sha256": "a35c54740413b61efde8c13684864bc177a08ffc45fc5be9863f6c08ea2c350f"
+      "size": 4623,
+      "sha256": "4862cb80e89b813bc04522396b8d1887de118c59f8e215a586fbccbb31d70bca",
+      "content": "fa6bb2d58f261a1e4e36cb87c73b015c09d5d1dbaff7b75950001f620f628823",
+      "description_es": "El inventario y los contenedores a tu gusto: su tamaño, el color de sus paneles y casillas (nunca los objetos) y una placa con su nombre.",
+      "notes": {
+        "en": {
+          "file": "changes/kohs-inventory-tweaks/CHANGELOG.md",
+          "size": 543,
+          "sha256": "3ac08cb0b60be3a7a2cd30966271b1c2b312d836f6172970e6a173f553c536f1"
+        },
+        "es": {
+          "file": "changes/kohs-inventory-tweaks/CHANGELOG.es.md",
+          "size": 556,
+          "sha256": "1804403cf1b2baece7b4e7f856edbe66f83ea748070fd27ced93d060c580c8f7"
+        }
+      },
+      "pictures": [
+        {
+          "file": "changes/kohs-inventory-tweaks/page.png",
+          "size": 29779,
+          "sha256": "77a8b8af793e2cab4ddf8186c45c276c51c843a2a0a288ea1ce83b667994a36c",
+          "width": 884,
+          "height": 389
+        },
+        {
+          "file": "changes/kohs-inventory-tweaks/page.es.png",
+          "size": 30410,
+          "sha256": "c7bb3945748a83b424e7a01452bf9041edb73348a3cf4d6d7ee0863bc4abd729",
+          "width": 884,
+          "height": 389
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "id": "kohs_death_effects",
+  "name": "KoHs Death Effects",
+  "version": "0.3",
+  "author": "KoHs",
+  "description": {
+    "en": "The Java mod's Ragdoll in Bedrock: whoever dies falls loose, with their skin and armour. EXPERIMENTAL.",
+    "es": "El Ragdoll del mod de Java en Bedrock: quien muere cae suelto, con su skin y su armadura. EXPERIMENTAL."
+  },
+  "api": 2,
+  "main": "main.luau",
+  "options": [
+    { "id": "impulse", "name": { "en": "Blow strength", "es": "Fuerza del golpe" }, "hint": { "en": "How far the blow or the explosion throws the body (%)", "es": "Cuánto lanzan el cuerpo el golpe o la explosión (%)" }, "min": 25, "max": 250, "step": 5, "default": 100 },
+    { "id": "lifetime", "name": { "en": "Seconds on the ground", "es": "Segundos en el suelo" }, "hint": { "en": "How long the body stays before it goes", "es": "Lo que el cuerpo se queda antes de irse" }, "min": 3, "max": 60, "step": 1, "default": 12 },
+    { "id": "fade", "name": { "en": "Sink into the ground", "es": "Hundirse en el suelo" }, "hint": { "en": "It sinks little by little instead of vanishing", "es": "Se hunde poco a poco en vez de desaparecer" }, "type": "toggle", "default": true },
+    { "id": "fade_seconds", "name": { "en": "Seconds to sink", "es": "Segundos en hundirse" }, "min": 1, "max": 10, "step": 1, "default": 3 },
+    { "id": "armor", "name": { "en": "With its armour", "es": "Con su armadura" }, "type": "toggle", "default": true },
+    { "id": "pushable", "name": { "en": "Can be pushed", "es": "Se puede empujar" }, "hint": { "en": "Walking into the body moves it", "es": "Al chocar con el cuerpo lo mueves" }, "type": "toggle", "default": true }
+  ]
+}

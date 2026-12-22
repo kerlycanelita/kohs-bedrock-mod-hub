@@ -1,20 +1,24 @@
 {
   "id": "kohs_crystal_tweaks",
   "name": "KoHs Crystal Tweaks",
-  "version": "1.0",
+  "version": "1.2",
   "author": "KoHs",
-  "description": "El cristal del End a tu gusto: el color de sus tres capas, su brillo y el sonido de su explosión, sin paquete de recursos.",
+  "description": {
+    "en": "The end crystal your way: its three layers painted or solid, how it spins and floats, and the sound of its explosion. No resource pack.",
+    "es": "El cristal del End a tu gusto: sus tres capas pintadas sobre la textura o sólidas, cómo gira y flota, y el sonido de su explosión, sin paquete de recursos."
+  },
   "api": 1,
   "main": "main.rhai",
   "options": [
-    { "id": "tint", "name": "Colorear el cristal", "type": "toggle", "default": true },
-    { "id": "core", "name": "Color del núcleo", "type": "color", "default": "#C74EBD" },
-    { "id": "inner", "name": "Color del vidrio interior", "type": "color", "default": "#8932B8" },
-    { "id": "outer", "name": "Color del vidrio exterior", "type": "color", "default": "#F9FFFE" },
-    { "id": "cover", "name": "Intensidad del color", "min": 10, "max": 100, "step": 5, "default": 80 },
-    { "id": "glow", "name": "Fuerza del brillo", "min": 0, "max": 100, "step": 5, "default": 60 },
-    { "id": "glow_color", "name": "Color del brillo", "type": "color", "default": "#8932B8" },
-    { "id": "sound", "name": "Sonido de la explosión", "choices": ["Del juego", "Trueno", "Cristal roto", "Abismo"], "default": 0 },
-    { "id": "volume", "name": "Volumen de la explosión", "min": 10, "max": 100, "step": 5, "default": 100 }
+    { "id": "paint", "name": { "en": "Paint the crystal", "es": "Pintar el cristal" }, "choices": { "en": ["Off", "Texture", "Solid"], "es": ["No", "Textura", "Sólida"] }, "default": 1 },
+    { "id": "core", "name": { "en": "Core colour", "es": "Color del núcleo" }, "type": "color", "default": "#C74EBD" },
+    { "id": "inner", "name": { "en": "Inner glass colour", "es": "Color del vidrio interior" }, "type": "color", "default": "#8932B8" },
+    { "id": "outer", "name": { "en": "Outer glass colour", "es": "Color del vidrio exterior" }, "type": "color", "default": "#F9FFFE" },
+    { "id": "cover", "name": { "en": "Colour strength", "es": "Intensidad del color" }, "min": 10, "max": 100, "step": 5, "default": 80 },
+    { "id": "spin", "name": { "en": "Spin speed", "es": "Velocidad de giro" }, "min": 0, "max": 300, "step": 10, "default": 100 },
+    { "id": "float_speed", "name": { "en": "Float speed", "es": "Velocidad al flotar" }, "min": 0, "max": 300, "step": 10, "default": 100 },
+    { "id": "float_height", "name": { "en": "Float height", "es": "Altura al flotar" }, "min": 0, "max": 200, "step": 10, "default": 100 },
+    { "id": "sound", "name": { "en": "Explosion sound", "es": "Sonido de la explosión" }, "choices": { "en": ["The game's", "Thunder", "Glass", "Abyss"], "es": ["Del juego", "Trueno", "Cristal roto", "Abismo"] }, "default": 0 },
+    { "id": "volume", "name": { "en": "Explosion volume", "es": "Volumen de la explosión" }, "min": 10, "max": 100, "step": 5, "default": 100 }
   ]
 }

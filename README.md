@@ -1,30 +1,37 @@
 # KoHs Bedrock Mod Hub
 
-Mods for **KoHs Bedrock**, the KoHs client for Minecraft Bedrock (Windows, 1.26.52). Each mod is a
-small script in [Rhai](https://rhai.rs) written against the **KoHs API 1**: it reads the game,
-draws on the HUD or on its own page of the K menu, and changes what the API lets it change. Players
-download a `.kohsmod` here; makers share theirs here.
+Mods for **[KoHs Bedrock](https://kerlycanelita.github.io/kohs-bedrock/)**, the KoHs client for
+Minecraft Bedrock (Windows, 1.26.60). Each mod is a small script in [Rhai](https://rhai.rs) or
+[Luau](https://luau.org) written against the **KoHs API 2**: it reads the game, draws on the HUD or
+on its own page of the K menu, and changes what the API lets it change. Players download a
+`.kohsmod` here; makers share theirs here; and the client looks here to tell a player that a mod of
+theirs has a newer version.
 
 ## Get a mod
 
 1. Download its `.kohsmod` from [`packs/`](packs).
 2. Put it in your mods folder: `%LOCALAPPDATA%\KoHs Bedrock\mods`. The KoHs Bedrock launcher opens
-   it for you: **Mods → Carpeta de mods**.
+   it for you: **Mods → MODS FOLDER**.
 3. Switch it on in the launcher (**Mods**) or in the game (press **K**, then **MODS**). Its options
    are there too.
 
+When there is a newer version, the mod's card in the K menu says **UPDATE**. Press it to see what
+changed, and if you accept it changes there and then: you stay in your server or your world. The
+version you had is kept in the folder `previous`.
+
 | Mod | Version | Author | What it does |
 | --- | --- | --- | --- |
-| [KoHs Crystal Tweaks](mods/kohs-crystal-tweaks) | 1.0 | KoHs | The End crystal your way: the colour of its three layers, its glow and the sound of its explosion, with no resource pack. |
-| [KoHs Inventory Tweaks](mods/kohs-inventory-tweaks) | 1.2 | KoHs | The inventory and containers your way: their size, the colour of their panels and slots, and a plaque with their name, at once. |
+| [KoHs Crystal Tweaks](mods/kohs-crystal-tweaks) ([changes](changes/kohs-crystal-tweaks/CHANGELOG.md)) | 1.2 | KoHs | The end crystal your way: its three layers painted over the texture or solid, how it spins and floats, and the sound of its explosion, with no resource pack. |
+| [KoHs Death Effects](mods/kohs-death-effects) ([changes](changes/kohs-death-effects/CHANGELOG.md)) | 0.3 | KoHs | The Java mod's Ragdoll: whoever dies leaves a loose body that flies the way they were hit, with their skin and armour. Experimental. |
+| [KoHs Inventory Tweaks](mods/kohs-inventory-tweaks) ([changes](changes/kohs-inventory-tweaks/CHANGELOG.md)) | 1.3 | KoHs | The inventory and containers your way: their size, the colour painted over their panels and slots (never the items) and a plate with their name. |
 | [FPS & Totems](mods/fps-totems) | 1.0 | KoHs | An FPS counter and your totems in a corner: the example mod of the KoHs API. |
 
 The full list, with each file's size and SHA-256, is [`index.json`](index.json).
 
 ## Make a mod
 
-Everything the API offers, the manifest, the sandbox rules and a worked example are on the
-documentation site: **[kerlycanelita.github.io/kohs-bedrock-mods](https://kerlycanelita.github.io/kohs-bedrock-mods/)**.
+Everything the API offers, in Rhai and in Luau, with the manifest, the limits and samples that run:
+**[kerlycanelita.github.io/kohs-bedrock/api.html](https://kerlycanelita.github.io/kohs-bedrock/api.html)**.
 
 ## Share yours
 

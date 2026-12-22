@@ -1,9 +1,10 @@
 // KoHs Crystal Tweaks, a mod of KoHs Bedrock (KoHs API 1).
 //
 // The end crystal to your taste, drawn and played by the game itself over any resource pack: the
-// colours of its three layers (the core, the inner glass and the outer glass), a glow round it and
-// the sound of its explosion. Its page in the K menu shows the crystal in a castle window at night,
-// turning as it turns in the game, with every choice on it at once.
+// colours of its three layers (the core, the inner glass and the outer glass), painted over the game's
+// texture or solid, how fast it spins and floats, and the sound of its explosion. Its page in the K menu
+// shows the crystal in a castle window at night, moving as it moves in the game, with every choice on it
+// at once. The glow went in 1.2 (2026-12-21): the game drew it as a white box.
 
 
 // What the mod sets in the game ------------------------------------------------------------------
@@ -18,7 +19,9 @@ fn on_load() {
     this.pulsed = -1;
     this.sound_was = -1;
     this.open_tint = 1.0;
-    this.open_glow = 1.0;
+    this.open_motion = 1.0;
+    this.spin_phase = 0.0;
+    this.bob_phase = 0.0;
     this.open_sound = 1.0;
     this.colors_key = "";
     this.still_key = "";
@@ -33,29 +36,25 @@ fn on_tick() {
 // for, so the game keeps its own crystal and its own explosions. What was handed is written down
 // last: a call cut short does it all again on the next tick.
 fn put_crystal() {
-    let tint = option("tint");
-    let glow = option("glow");
+    let tint = option("paint") > 0;
     let sound = option("sound");
-    let key = `${tint} ${option("core")} ${option("inner")} ${option("outer")} ${option("cover")} ${glow} ${option("glow_color")} ${sound} ${option("volume")}`;
+    let key = `${tint} ${option("paint")} ${option("core")} ${option("inner")} ${option("outer")} ${option("cover")} ${option("spin")} ${option("float_speed")} ${option("float_height")} ${sound} ${option("volume")}`;
     if key == this.applied {
         return;
     }
     let first = this.applied == "";
     if tint {
-        let strength = hex2(option("cover") * 2.55);
+        let strength = hex2(cover_of(option("paint"), option("cover")) * 2.55);
         crystal_colors(option("core") + strength, option("inner") + strength, option("outer") + strength);
     } else if !first {
         crystal_colors("", "", "");
     }
-    if glow > 0.0 {
-        crystal_glow(glow / 100.0, option("glow_color"));
-    } else if !first {
-        crystal_glow(0.0);
-    }
+    // As times the game's own: 100 % is how the game moves it.
+    crystal_motion(option("spin") / 100.0, option("float_speed") / 100.0, option("float_height") / 100.0);
     if sound > 0 {
         let files = sound_files();
         if !explosion_sound(files[sound], option("volume") / 100.0) {
-            log(`falta ${files[sound]} en el paquete del mod`);
+            log(`${files[sound]} is missing from the mod's package`);
         }
     } else if !first {
         explosion_sound("");
@@ -67,17 +66,35 @@ fn sound_files() {
     ["", "trueno.wav", "cristal.wav", "abismo.wav"]
 }
 
+// The words of the page in the player's language (`language()`: "en" or "es").
+fn tr(en, es) {
+    if language() == "es" {
+        es
+    } else {
+        en
+    }
+}
+
+// How strongly the colours cover the game's texture: all of it when painted solid.
+fn cover_of(paint, cover) {
+    if paint == 2 {
+        100.0
+    } else {
+        cover
+    }
+}
+
 fn sound_names() {
-    ["Del juego", "Trueno", "Cristal roto", "Abismo"]
+    [tr("The game's", "Del juego"), tr("Thunder", "Trueno"), tr("Glass", "Cristal roto"), tr("Abyss", "Abismo")]
 }
 
 // Each one line on the narrowest wing (250 units), like every hint of the page.
 fn sound_hints() {
     [
-        "La explosión de siempre.",
-        "Estalla y rueda como tormenta.",
-        "Vidrio que estalla en esquirlas.",
-        "Un golpe hondo con eco de metal.",
+        tr("The explosion as always.", "La explosión de siempre."),
+        tr("It bursts and rolls like a storm.", "Estalla y rueda como tormenta."),
+        tr("Glass bursting into shards.", "Vidrio que estalla en esquirlas."),
+        tr("A deep blow with a metal echo.", "Un golpe hondo con eco de metal."),
     ]
 }
 
@@ -86,13 +103,13 @@ fn layer_ids() {
 }
 
 fn layer_names() {
-    ["Núcleo", "Interior", "Exterior"]
+    [tr("Core", "Núcleo"), tr("Inner", "Interior"), tr("Outer", "Exterior")]
 }
 
 
 // Its page in the K menu ------------------------------------------------------------------------
 //
-// The crystal in a castle window in the middle, its layers on the left, its glow and its explosion
+// The crystal in a castle window in the middle, its paint on the left, its motion and its explosion
 // on the right. Where the window does not fit, only the two wings.
 
 fn on_screen(ui) {
@@ -104,6 +121,9 @@ fn on_screen(ui) {
     }
     let dt = clampf(now - this.seen, 0.0, 0.1);
     this.seen = now;
+    // The window's crystal moves as the game's will: its spin and its float, carried on from frame to frame.
+    this.spin_phase = (this.spin_phase + dt * 20.0 * 0.05235988 * ui.value("spin") / 100.0) % 6.2831853;
+    this.bob_phase = (this.bob_phase + dt * 20.0 * 0.2 * ui.value("float_speed") / 100.0) % 6.2831853;
     this.page_colors(ui);
     let w = ui.width;
     let h = ui.height;
@@ -123,15 +143,15 @@ fn on_screen(ui) {
 // The colours the window paints with, made again only when one of them changes (and written down
 // last, so a call cut short makes them all again).
 fn page_colors(ui) {
-    let tint = ui.value("tint");
-    let key = `${tint} ${ui.value("core")} ${ui.value("inner")} ${ui.value("outer")} ${ui.value("cover")} ${ui.value("glow_color")}`;
+    let tint = ui.value("paint") > 0;
+    let key = `${tint} ${ui.value("paint")} ${ui.value("core")} ${ui.value("inner")} ${ui.value("outer")} ${ui.value("cover")}`;
     if key == this.colors_key {
         return;
     }
     // With the colours off it is the game's own crystal: a pink core in pale glass.
     let t = 0.0;
     if tint {
-        t = ui.value("cover") / 100.0;
+        t = cover_of(ui.value("paint"), ui.value("cover")) / 100.0;
     }
     let core = mixed(rgb_of("#B84AB0"), rgb_of(ui.value("core")), t);
     let shades = [];
@@ -142,9 +162,6 @@ fn page_colors(ui) {
     this.core_light = hexa(core, 1.0, 255.0);
     this.inner_glass = glass_colors(mixed(rgb_of("#E6D9F0"), rgb_of(ui.value("inner")), t));
     this.outer_glass = glass_colors(mixed(rgb_of("#F4EDF8"), rgb_of(ui.value("outer")), t));
-    let glow = rgb_of(ui.value("glow_color"));
-    this.glow_light = hexa(glow, 1.0, 255.0);
-    this.glow_shell = [hexa(glow, 1.0, 80.0), hexa(glow, 1.0, 140.0), hexa(glow, 1.0, 210.0)];
     this.colors_key = key;
 }
 
@@ -158,34 +175,42 @@ fn glass_colors(c) {
     }
 }
 
-// The left wing: whether the crystal takes colours, then, hanging from it, the three layers, the
-// chosen layer's dyes and how strongly the colour covers the game's texture.
+// The left wing: how the crystal is painted (not at all, over the game's texture, or solid), then,
+// hanging from it, the three layers, the chosen layer's dyes and, over the texture, how strongly the
+// colour covers it.
 fn left_wing(ui, x, w, h, now, dt) {
+    let paint = ui.value("paint");
     let want = 0.0;
-    if ui.value("tint") {
+    if paint > 0 {
         want = 1.0;
     }
     this.open_tint = approach(this.open_tint, want, dt);
     let inset = 26.0;
     let inner = w - inset;
-    let fixed = heading_height() + ui.toggle_height + 34.0 + ui.colors_height(inner) + ui.slider_height;
+    let solid = paint == 2;
+    let paint_h = ui.choices_height("paint");
+    let fixed = heading_height() + paint_h + 34.0 + ui.colors_height(inner) + ui.slider_height;
     let g = clampf((h - fixed - 40.0) / 4.0, 6.0, 18.0);
-    heading(ui, x, 0.0, w, "Capas del cristal");
+    heading(ui, x, 0.0, w, tr("Crystal paint", "Pintura del cristal"));
     let y = heading_height() + g * 0.5;
-    if ui.toggle(x, y, w, "tint") {
+    if ui.choices(x, y, w, "paint") {
         this.pulse = now;
         this.pulsed = 3;
     }
-    let top = y + ui.toggle_height;
+    let top = y + paint_h;
     let chips = top + g;
     let grid = chips + 34.0 + g;
     let bar = grid + ui.colors_height(inner) + g;
     let open = this.open_tint;
     if open <= 0.0 {
-        ui.small(x + 14.0, chips + 4.0, "Apagado: es el cristal del juego, tal cual.", "dim", "left", w - 14.0);
+        ui.small(x + 14.0, chips + 4.0, tr("Off: the game's crystal, as it is.", "Apagado: es el cristal del juego, tal cual."), "dim", "left", w - 14.0);
         return;
     }
-    branch(ui, x + 12.0, top, [chips + 17.0, grid + 12.0, bar + 42.0], open);
+    let ends = [chips + 17.0, grid + 12.0];
+    if !solid {
+        ends.push(bar + 42.0);
+    }
+    branch(ui, x + 12.0, top, ends, open);
     let ids = layer_ids();
     let names = layer_names();
     let r = reveal(open, 0.0);
@@ -224,52 +249,41 @@ fn left_wing(ui, x, w, h, now, dt) {
     }
     let r = reveal(open, 2.0);
     if r > 0.0 {
-        if ui.slider(x + inset - (1.0 - r) * 18.0, bar, inner, "cover") {
-            this.pulse = now;
-            this.pulsed = 3;
+        let hint = tr("Solid: each layer all in its colour.", "Sólida: cada capa toda de su color.");
+        let below = bar;
+        if !solid {
+            if ui.slider(x + inset - (1.0 - r) * 18.0, bar, inner, "cover") {
+                this.pulse = now;
+                this.pulsed = 3;
+            }
+            hint = tr("Under 100 the game's texture shows.", "Bajo 100 se ve la textura del juego.");
+            below = bar + ui.slider_height;
         }
-        if bar + ui.slider_height + 26.0 <= h {
-            ui.small(x + inset - (1.0 - r) * 18.0, bar + ui.slider_height + 4.0, "Bajo 100 se ve la textura del juego.", "dim", "left", inner);
+        if below + 44.0 <= h {
+            ui.small(x + inset - (1.0 - r) * 18.0, below + 4.0, hint, "dim", "left", inner);
         }
     }
 }
 
-// The right wing: the glow and its colour, then the explosion's sound and its volume.
+// The right wing: how the crystal moves (its spin, how fast and how high it floats), then the
+// explosion's sound and its volume.
 fn right_wing(ui, x, w, h, now, dt) {
-    let glow = ui.value("glow");
     let sound = ui.value("sound");
-    let want = 0.0;
-    if glow > 0.0 {
-        want = 1.0;
-    }
-    this.open_glow = approach(this.open_glow, want, dt);
     let inset = 26.0;
-    // On a short page the dyes get smaller, so the explosion and a line of hint still fit under them.
     let inner = w - inset;
-    let rest = 2.0 * heading_height() + ui.slider_height + 68.0 + ui.slider_height + 26.0;
-    let dyes = clampf(4.0 * (h - rest - 24.0 - 38.0) + 42.0, 150.0, inner);
-    let fixed = rest + ui.colors_height(dyes);
-    let g = clampf((h - fixed) / 6.0, 4.0, 16.0);
-    heading(ui, x, 0.0, w, "Brillo");
+    let rest = 2.0 * heading_height() + 3.0 * ui.slider_height + 68.0 + ui.slider_height + 26.0;
+    let g = clampf((h - rest) / 7.0, 4.0, 16.0);
+    heading(ui, x, 0.0, w, tr("Motion", "Movimiento"));
     let y = heading_height() + g * 0.5;
-    if ui.slider(x, y, w, "glow") {
-        this.pulse = now;
-        this.pulsed = 4;
-    }
-    let top = y + ui.slider_height;
-    let grid = top + g;
-    let r = reveal(this.open_glow, 0.0);
-    if r > 0.0 {
-        branch(ui, x + 12.0, top, [grid + 12.0], this.open_glow);
-        if ui.colors(x + inset - (1.0 - r) * 18.0, grid, dyes, "glow_color") {
+    for id in ["spin", "float_speed", "float_height"] {
+        if ui.slider(x, y, w, id) {
             this.pulse = now;
             this.pulsed = 4;
         }
-    } else {
-        ui.small(x + 14.0, grid + 4.0, "Sin brillo: sube la barra para encenderlo.", "dim", "left", w - 14.0);
+        y += ui.slider_height + g * 0.5;
     }
-    let head = grid + ui.colors_height(dyes) + g;
-    heading(ui, x, head, w, "Explosión");
+    let head = y + g * 0.5;
+    heading(ui, x, head, w, tr("Explosion", "Explosión"));
     let chips = head + heading_height() + g * 0.5;
     let names = sound_names();
     let hints = sound_hints();
@@ -313,10 +327,10 @@ fn right_wing(ui, x, w, h, now, dt) {
         branch(ui, x + 12.0, chips + 68.0, [bar + 42.0], this.open_sound);
         ui.slider(x + inset - (1.0 - r) * 18.0, bar, inner, "volume");
     } else {
-        ui.small(x + 14.0, bar + 4.0, "La explosión del juego, a su volumen.", "dim", "left", w - 14.0);
+        ui.small(x + 14.0, bar + 4.0, tr("The game's explosion, at its volume.", "La explosión del juego, a su volumen."), "dim", "left", w - 14.0);
     }
     if hint == "" && sound > 0 {
-        hint = "Suena sobre cualquier pack.";
+        hint = tr("It plays over any pack.", "Suena sobre cualquier pack.");
     }
     // Every hint is one line on the narrowest wing; it shows where that line fits.
     if hint != "" && bar + ui.slider_height + 26.0 <= h {
@@ -373,11 +387,10 @@ fn scene(ui, x, w, h, now) {
     hand_over(ui, this.still_wall);
     lights(ui, cx, w, wall, now);
     hand_over(ui, this.still_pillar);
-    // Three degrees a tick, and the game's own bob, clear of the bedrock.
-    let ticks = now * 20.0;
-    let k = sin(ticks * 0.2) / 2.0 + 0.5;
-    let bob = (k * k + k) * 0.4 * s * 0.45;
-    this.crystal_scene(ui, cx, this.block - s * 2.2 - bob, s, now, ticks * 0.05235988, this.block);
+    // The game's own spin and bob, at the speeds and height chosen, clear of the bedrock.
+    let k = sin(this.bob_phase) / 2.0 + 0.5;
+    let bob = (k * k + k) * 0.4 * s * 0.45 * ui.value("float_height") / 100.0;
+    this.crystal_scene(ui, cx, this.block - s * 2.2 - bob, s, now, this.spin_phase, this.block);
     hand_over(ui, this.still_frame);
     status(ui, cx, w, bottom);
 }
@@ -422,7 +435,6 @@ fn hand_over(ui, parts) {
 // The crystal with its light: it comes down when the page opens, flashes when a choice changes it,
 // and bursts when a sound is chosen, then forms again.
 fn crystal_scene(ui, cx, cy, s, now, spin, block) {
-    let glow = ui.value("glow") / 100.0;
     let age = now - this.opened;
     let since = now - this.blast;
     let size = back_out(age / 0.55);
@@ -433,22 +445,17 @@ fn crystal_scene(ui, cx, cy, s, now, spin, block) {
         size *= back_out((since - 0.45) / 0.35);
     }
     ui.glow(cx, block, s * 1.6, this.core_light, 0.22 * size);
-    if glow > 0.0 {
-        ui.glow(cx, y, s * 2.6, this.glow_light, 0.5 * glow * (0.85 + 0.15 * sin(now * 2.6)) * size);
-    }
     let pulse = 1.0 - clampf((now - this.pulse) / 0.45, 0.0, 1.0);
     if size > 0.02 {
-        let outer = draw_crystal(ui, cx, y, s * size, spin, this.core_shades, this.inner_glass, this.outer_glass);
-        if glow > 0.0 {
-            // The glow is a shell round the glass, as the game draws it.
-            let level = clampf(floor(glow * 2.99 + pulse), 0.0, 2.0).to_int();
-            draw_shell(ui, outer, cx, y, 1.2, this.glow_shell[level]);
-        }
+        // The real crystal: the game's own model and texture, turning, in the colours set now
+        // (the client draws it; `s` is half the outer glass, a fifth and a half of the square).
+        let big = s * size * 5.5;
+        ui.crystal(cx - big / 2.0, y - big * 0.32, big, false);
     }
     if pulse > 0.0 {
         let tone = this.core_light;
         if this.pulsed == 4 {
-            tone = this.glow_light;
+            tone = this.outer_glass.edge;
         } else if this.pulsed == 1 {
             tone = this.inner_glass.shard;
         } else if this.pulsed == 2 {
@@ -793,14 +800,15 @@ fn frame_parts(x, w, top, spring, bottom) {
 // What the window cannot show: whether the game already draws this crystal.
 fn status(ui, cx, w, bottom) {
     let y = bottom + 14.0;
-    if !ui.value("tint") && ui.value("glow") <= 0.0 {
-        ui.small(cx, y + 8.0, "El cristal del juego, sin cambios.", "dim", "center", w);
+    let moved = ui.value("spin") != 100.0 || ui.value("float_speed") != 100.0 || ui.value("float_height") != 100.0;
+    if ui.value("paint") == 0 && !moved {
+        ui.small(cx, y + 8.0, tr("The game's crystal, unchanged.", "El cristal del juego, sin cambios."), "dim", "center", w);
     } else if crystal_ready() {
-        ui.small(cx, y + 8.0, "El juego ya dibuja tu cristal.", "green", "center", w);
+        ui.small(cx, y + 8.0, tr("The game already draws your crystal.", "El juego ya dibuja tu cristal."), "green", "center", w);
     } else {
         // The game read its crystal before KoHs came in: from the next start it is the mod's.
-        ui.small(cx, y - 1.0, "Aún no se ve en el juego.", "gold", "center", w);
-        ui.small(cx, y + 21.0, "Se verá al reiniciarlo.", "muted", "center", w);
+        ui.small(cx, y - 1.0, tr("Not in the game yet.", "Aún no se ve en el juego."), "gold", "center", w);
+        ui.small(cx, y + 21.0, tr("It shows after a restart.", "Se verá al reiniciarlo."), "muted", "center", w);
     }
 }
 

@@ -1,16 +1,19 @@
 {
   "id": "kohs_inventory_tweaks",
   "name": "KoHs Inventory Tweaks",
-  "version": "1.2",
+  "version": "1.3",
   "author": "KoHs",
-  "description": "El inventario y los contenedores a tu gusto: su tamaño, el color de sus paneles y casillas y una placa con su nombre, al instante.",
+  "description": {
+    "en": "The inventory and containers your way: their size, the colour painted over their panels and slots (never the items) and a plate with their name, at once.",
+    "es": "El inventario y los contenedores a tu gusto: su tamaño, el color de sus paneles y casillas (nunca los objetos) y una placa con su nombre."
+  },
   "api": 1,
   "main": "main.rhai",
   "options": [
-    { "id": "scale", "name": "Tamaño", "min": 50, "max": 200, "step": 5, "default": 100, "hint": "en porcentaje: el inventario y los contenedores crecen o encogen al momento, y cada casilla queda donde haces clic" },
-    { "id": "tint", "name": "Colorear el inventario", "type": "toggle", "default": true, "hint": "los paneles y las casillas del color que elijas; los objetos se ven como siempre" },
-    { "id": "custom", "name": "Color", "type": "color", "default": "#B45CFF" },
-    { "id": "strength", "name": "Intensidad", "min": 10, "max": 100, "step": 5, "default": 70 },
-    { "id": "label", "name": "Nombre del contenedor", "type": "toggle", "default": true, "hint": "una placa arriba con lo que abriste: cofre, horno, tolva..." }
+    { "id": "scale", "name": { "en": "Size", "es": "Tamaño" }, "min": 50, "max": 200, "step": 5, "default": 100, "hint": { "en": "in percent: the inventory and containers grow or shrink at once, and every slot stays where you click", "es": "en porcentaje: el inventario y los contenedores crecen o encogen al momento, y cada casilla queda donde haces clic" } },
+    { "id": "tint", "name": { "en": "Paint the inventory", "es": "Pintar el inventario" }, "type": "toggle", "default": true, "hint": { "en": "the colour goes over the texture of the panels and slots; the items look as always", "es": "el color va sobre la textura de los paneles y las casillas; los objetos se ven como siempre" } },
+    { "id": "custom", "name": { "en": "Colour", "es": "Color" }, "type": "color", "default": "#B45CFF" },
+    { "id": "strength", "name": { "en": "Strength", "es": "Intensidad" }, "min": 10, "max": 100, "step": 5, "default": 70 },
+    { "id": "label", "name": { "en": "Container name", "es": "Nombre del contenedor" }, "type": "toggle", "default": true, "hint": { "en": "a plate on top with what you opened: chest, furnace, hopper...", "es": "una placa arriba con lo que abriste: cofre, horno, tolva..." } }
   ]
 }

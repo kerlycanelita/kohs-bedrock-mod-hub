@@ -52,7 +52,13 @@ def main():
     out = os.path.join(target, os.path.basename(source) + ".kohsmod")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for path, name in files:
-            z.write(path, name)
+            # No dates in it: the same files make the same pack.
+            entry = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.external_attr = 0o644 << 16
+            entry.create_system = 0
+            with open(path, "rb") as f:
+                z.writestr(entry, f.read(), compresslevel=9)
     print(f"{out}: {manifest.get('name', '?')} {manifest.get('version', '?')}, {len(files)} files, {total // 1024} KiB in {os.path.getsize(out) // 1024} KiB")
     return 0
 

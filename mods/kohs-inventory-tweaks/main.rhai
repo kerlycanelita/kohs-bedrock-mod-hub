@@ -161,7 +161,7 @@ fn preview(ui, x, y, w, h) {
     let px = x + (w - 176.0 * u) / 2.0;
     let py = y + room_top + (h - room_top - 10.0 - 166.0 * u) / 2.0;
     if label {
-        ui.small(x + w / 2.0, y + 6.0, "INVENTARIO", "gold", "center", w - 20.0);
+        ui.small(x + w / 2.0, y + 6.0, tr("INVENTORY", "INVENTARIO"), "gold", "center", w - 20.0);
     }
     // The panel: its black edge, light above and left, shade below and right.
     ui.rect(px, py, 176.0 * u, 166.0 * u, "#000000");
@@ -179,7 +179,7 @@ fn preview(ui, x, y, w, h) {
     ui.poly([px + 134.0 * u, py + 33.0 * u, px + 143.0 * u, py + 33.0 * u, px + 143.0 * u, py + 29.0 * u, px + 150.0 * u, py + 36.0 * u,
              px + 143.0 * u, py + 43.0 * u, px + 143.0 * u, py + 39.0 * u, px + 134.0 * u, py + 39.0 * u], "#8B8B8B");
     if u >= 1.3 {
-        ui.small(px + 97.0 * u, py + 4.0 * u, "Fabricación", "#404040", "left", 72.0 * u);
+        ui.small(px + 97.0 * u, py + 4.0 * u, tr("Crafting", "Fabricación"), "#404040", "left", 72.0 * u);
     }
     // The doll's black window and the player in it, looking at the pointer.
     ui.rect(px + 25.0 * u, py + 7.0 * u, 52.0 * u, 72.0 * u, light);
@@ -254,5 +254,14 @@ fn lit_slot(ui, px, py, u) {
             ui.rect(px + (g[0].to_float() + c * 18.0) * u, py + (g[1].to_float() + r * 18.0) * u, 16.0 * u, 16.0 * u, "#FFFFFF80");
             return;
         }
+    }
+}
+
+// The words of the page in the player's language (`language()`: "en" or "es").
+fn tr(en, es) {
+    if language() == "es" {
+        es
+    } else {
+        en
     }
 }

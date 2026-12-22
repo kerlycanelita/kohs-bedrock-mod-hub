@@ -1,5 +1,5 @@
-"""Checks every mod in mods/ the way the KoHs Bedrock client reads them, and that index.json and the
-packs match the sources. The pull request check runs it; run it before you send yours:
+"""Checks every mod in mods/ the way the KoHs Bedrock client reads them, what changes/ says of each, and that
+index.json and the packs match the sources. The pull request check runs it; run it before you send yours:
 
     py -3 tools/check.py
 """
@@ -9,6 +9,8 @@ import os
 import re
 import sys
 import zipfile
+
+import changes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID = re.compile(r"^[a-z0-9_]{3,40}$")
@@ -37,10 +39,12 @@ def check_mod(folder, problems, ids):
         fail(problems, where, f"id {mod_id} is taken by {ids[mod_id]}")
     ids[mod_id] = where
     for key in ("name", "version", "author", "description"):
-        if not str(m.get(key, "")).strip():
-            fail(problems, where, f"manifest.json needs a {key}")
-    if m.get("api") != 1:
-        fail(problems, where, "api must be 1 (KoHs API 1)")
+        value = m.get(key, "")
+        # Words may come in both languages: {"en": ..., "es": ...}.
+        if not str(value.get("en", "") if isinstance(value, dict) else value).strip():
+            fail(problems, where, f"manifest.json needs a {key}" + (" in English" if isinstance(value, dict) else ""))
+    if m.get("api") not in (1, 2):
+        fail(problems, where, "api must be 1 or 2 (KoHs API)")
     main = m.get("main", "main.rhai")
     if not os.path.isfile(os.path.join(path, main)):
         fail(problems, where, f"its script {main} is missing")
@@ -78,6 +82,14 @@ def main():
             continue
         if entry.get("version") != m.get("version") or entry.get("id") != m.get("id"):
             problems.append(f"index.json is out of date for mods/{folder}: run tools/build-index.py")
+        notes, pictures, wrong = changes.read(folder)
+        problems += wrong
+        if "en" not in notes:
+            problems.append(f"changes/{folder}/CHANGELOG.md is missing: what the player reads before they update")
+        elif f"## {m.get('version')}" not in open(os.path.join(ROOT, "changes", folder, "CHANGELOG.md"), encoding="utf-8").read():
+            problems.append(f"changes/{folder}/CHANGELOG.md has no part for {m.get('version')} (a heading: ## {m.get('version')})")
+        if not wrong and (entry.get("notes", {}) != notes or entry.get("pictures", []) != pictures):
+            problems.append(f"index.json is out of date for changes/{folder}: run tools/build-index.py")
         pack = os.path.join(ROOT, entry.get("file", ""))
         try:
             with open(pack, "rb") as f:

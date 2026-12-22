@@ -5,3 +5,7 @@
 *.rhai text eol=lf
 *.md text eol=lf
 *.py text eol=lf
+*.luau text eol=lf
+*.png binary
+*.gif binary
+*.jpg binary
