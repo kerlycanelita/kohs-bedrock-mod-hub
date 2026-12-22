@@ -8,9 +8,9 @@ import json
 import os
 import re
 import sys
-import zipfile
 
 import changes
+import packs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID = re.compile(r"^[a-z0-9_]{3,40}$")
@@ -75,6 +75,11 @@ def main():
         problems.append(f"index.json does not read ({e}): run tools/build-index.py")
         index = {"mods": []}
     listed = {e.get("source"): e for e in index.get("mods", [])}
+    if len(listed) != len(index.get("mods", [])) or set(listed) != {f"mods/{f}" for f in folders}:
+        problems.append("index.json does not list the mods of mods/ and nothing else, once each: run tools/build-index.py")
+    for name in sorted(os.listdir(os.path.join(ROOT, "packs"))):
+        if name.removesuffix(".kohsmod") not in folders:
+            problems.append(f"packs/{name} is the pack of no mod here")
     for folder, m in manifests.items():
         entry = listed.get(f"mods/{folder}")
         if not entry or not m:
@@ -90,18 +95,20 @@ def main():
             problems.append(f"changes/{folder}/CHANGELOG.md has no part for {m.get('version')} (a heading: ## {m.get('version')})")
         if not wrong and (entry.get("notes", {}) != notes or entry.get("pictures", []) != pictures):
             problems.append(f"index.json is out of date for changes/{folder}: run tools/build-index.py")
-        pack = os.path.join(ROOT, entry.get("file", ""))
+        # What players get is the pack: it has to be what is reviewed here, byte for byte, and what the list says of it.
+        where = f"packs/{folder}.kohsmod"
         try:
-            with open(pack, "rb") as f:
-                data = f.read()
-            if hashlib.sha256(data).hexdigest() != entry.get("sha256"):
-                problems.append(f"{entry.get('file')} does not match index.json: run tools/build-index.py")
-            with zipfile.ZipFile(pack) as z:
-                inside = json.loads(z.read("manifest.json").decode("utf-8-sig"))
-            if inside.get("version") != m.get("version"):
-                problems.append(f"{entry.get('file')} was packed from an older version: run tools/build-index.py")
-        except (OSError, KeyError, ValueError, zipfile.BadZipFile) as e:
-            problems.append(f"{entry.get('file')}: {e}")
+            data, inside = packs.read(os.path.join(ROOT, where))
+            source = packs.files_of(os.path.join(ROOT, "mods", folder))
+            if inside != source:
+                other = sorted(n for n in inside.keys() | source.keys() if inside.get(n) != source.get(n))
+                problems.append(f"{where} is not what mods/{folder} holds ({', '.join(other)}): run tools/build-index.py")
+            said = {"file": where, "size": len(data), "sha256": hashlib.sha256(data).hexdigest(), "content": packs.content(source), "api": m.get("api")}
+            wrong = [key for key, value in said.items() if entry.get(key) != value]
+            if wrong:
+                problems.append(f"index.json does not say what {where} is ({', '.join(wrong)}): run tools/build-index.py")
+        except (OSError, ValueError) as e:
+            problems.append(f"{where}: {e}")
     for line in problems:
         print("problem:", line)
     print(f"{len(folders)} mods checked, {len(problems)} problems")
