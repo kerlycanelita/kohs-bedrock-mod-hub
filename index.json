@@ -66,49 +66,49 @@
     {
       "id": "kohs_death_effects",
       "name": "KoHs Death Effects",
-      "version": "0.3",
+      "version": "0.5",
       "author": "KoHs",
       "description": "The Java mod's Ragdoll in Bedrock: whoever dies falls loose, with their skin and armour. EXPERIMENTAL.",
       "api": 2,
       "source": "mods/kohs-death-effects",
       "file": "packs/kohs-death-effects.kohsmod",
-      "size": 5650,
-      "sha256": "006e4c0c2d26701ded258dc22d81d995be0619f3cf7b708010401c50baaaea17",
-      "content": "a0a28660baf5b7dced5434ba4a164bc647acf2a955918993aefdfe634d906154",
+      "size": 3616463,
+      "sha256": "9aaa517e3510750579640f96a8cc7cb580bb317ac57bb91cecf9e50c3c731bed",
+      "content": "8f31367538e6f6ac867c313f1635c3d0906e5df33df45f47422815692ec78e81",
       "description_es": "El Ragdoll del mod de Java en Bedrock: quien muere cae suelto, con su skin y su armadura. EXPERIMENTAL.",
       "notes": {
         "en": {
           "file": "changes/kohs-death-effects/CHANGELOG.md",
-          "size": 1055,
-          "sha256": "9b6c6eda294f5210f62a2de9b34db1e1d275994c969601fc4ea03e72c90678eb"
+          "size": 1889,
+          "sha256": "5bf71c51138b66f6d70d86d5e7b46126ad74e097fe827a35555c68a6a6dbaae4"
         },
         "es": {
           "file": "changes/kohs-death-effects/CHANGELOG.es.md",
-          "size": 1103,
-          "sha256": "b94061b6c1c4836f20a48c3cfbb60730054c517e797b2e2d8d7cf9613e9608d0"
+          "size": 1930,
+          "sha256": "3651b054700934f968f4d81942eb464ca0a6858e851100a4890890eb39060abc"
         }
       },
       "pictures": [
         {
-          "file": "changes/kohs-death-effects/ragdoll.gif",
-          "size": 347911,
-          "sha256": "20e5d33460d59453406ae40446392bc54c5fdf2bfa526e1d1c9af7308eb9eee5",
+          "file": "changes/kohs-death-effects/fall.gif",
+          "size": 4431241,
+          "sha256": "9a107123c1da8e6a32c602b8822f90339b6e3aa29dd06d0b4c6c87b119d52121",
           "width": 480,
           "height": 270
         },
         {
-          "file": "changes/kohs-death-effects/page.png",
-          "size": 39236,
-          "sha256": "1fddd3d730a60b06fc76539c4eafea10d87b88084fb24279eba95e043f6b689d",
-          "width": 884,
-          "height": 389
+          "file": "changes/kohs-death-effects/page.jpg",
+          "size": 90994,
+          "sha256": "973a6a9601d0e91c775e081af2dcdacbda62219b014af7fbd39aa49ecb6eaff3",
+          "width": 1060,
+          "height": 464
         },
         {
-          "file": "changes/kohs-death-effects/page.es.png",
-          "size": 38899,
-          "sha256": "0d2c6c3842df4e8ccaec584e8fbbadba61a68c03b23f99dc35f6233aff09e6f7",
-          "width": 884,
-          "height": 389
+          "file": "changes/kohs-death-effects/page.es.jpg",
+          "size": 90509,
+          "sha256": "24fa7b72926168353e1f681847cbafd27531f179f0445c7f1d70aeff3b38c017",
+          "width": 1060,
+          "height": 464
         }
       ]
     },

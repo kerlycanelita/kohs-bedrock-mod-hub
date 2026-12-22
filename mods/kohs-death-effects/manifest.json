@@ -1,7 +1,7 @@
 {
   "id": "kohs_death_effects",
   "name": "KoHs Death Effects",
-  "version": "0.3",
+  "version": "0.5",
   "author": "KoHs",
   "description": {
     "en": "The Java mod's Ragdoll in Bedrock: whoever dies falls loose, with their skin and armour. EXPERIMENTAL.",
