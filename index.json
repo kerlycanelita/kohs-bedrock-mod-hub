@@ -19,6 +19,21 @@
           "size": 129,
           "sha256": "4bf2fb2fd018b2f063ac739e234818d50239368ee4dff11c4a96b5ee6d988369"
         }
+      },
+      "page": {
+        "tags": [
+          "hud",
+          "example"
+        ],
+        "color": "#ffd24a",
+        "github": "kerlycanelita",
+        "icon": "changes/fps-totems/icon.png",
+        "about": {
+          "en": "changes/fps-totems/ABOUT.md",
+          "es": "changes/fps-totems/ABOUT.es.md"
+        },
+        "updated": "2026-12-10",
+        "script": "Rhai"
       }
     },
     {
@@ -61,7 +76,24 @@
           "width": 884,
           "height": 389
         }
-      ]
+      ],
+      "page": {
+        "tags": [
+          "crystals",
+          "effects",
+          "sound"
+        ],
+        "color": "#c774ff",
+        "github": "kerlycanelita",
+        "icon": "changes/kohs-crystal-tweaks/icon.png",
+        "about": {
+          "en": "changes/kohs-crystal-tweaks/ABOUT.md",
+          "es": "changes/kohs-crystal-tweaks/ABOUT.es.md"
+        },
+        "picture": "changes/kohs-crystal-tweaks/page.png",
+        "updated": "2026-12-21",
+        "script": "Rhai"
+      }
     },
     {
       "id": "kohs_death_effects",
@@ -110,7 +142,26 @@
           "width": 1060,
           "height": 464
         }
-      ]
+      ],
+      "page": {
+        "tags": [
+          "effects",
+          "combat"
+        ],
+        "color": "#ff6f8f",
+        "github": "kerlycanelita",
+        "icon": "changes/kohs-death-effects/icon.png",
+        "about": {
+          "en": "changes/kohs-death-effects/ABOUT.md",
+          "es": "changes/kohs-death-effects/ABOUT.es.md"
+        },
+        "films": [
+          "changes/kohs-death-effects/fall.mp4"
+        ],
+        "picture": "changes/kohs-death-effects/page.jpg",
+        "updated": "2026-12-22",
+        "script": "Luau"
+      }
     },
     {
       "id": "kohs_inventory_tweaks",
@@ -152,7 +203,22 @@
           "width": 884,
           "height": 389
         }
-      ]
+      ],
+      "page": {
+        "tags": [
+          "inventory"
+        ],
+        "color": "#b45cff",
+        "github": "kerlycanelita",
+        "icon": "changes/kohs-inventory-tweaks/icon.png",
+        "about": {
+          "en": "changes/kohs-inventory-tweaks/ABOUT.md",
+          "es": "changes/kohs-inventory-tweaks/ABOUT.es.md"
+        },
+        "picture": "changes/kohs-inventory-tweaks/page.png",
+        "updated": "2026-12-21",
+        "script": "Rhai"
+      }
     }
   ]
 }

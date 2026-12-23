@@ -1,17 +1,19 @@
 """Packs every mod in mods/ into packs/<folder>.kohsmod and writes index.json: the list the KoHs Bedrock client reads to
-tell a player that a mod of theirs has a newer version, what changed in it (changes/<folder>/) and where it is. Run it
-after adding or changing a mod:
+tell a player that a mod of theirs has a newer version, what changed in it (changes/<folder>/) and where it is. The website
+shows that same list, and here its page of each mod is written too (m/<folder>/). Run it after adding or changing a mod:
 
     py -3 tools/build-index.py
 """
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 
 import changes
 import packs
+import pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODS = os.path.join(ROOT, "mods")
@@ -24,7 +26,7 @@ def words(value, lang):
 
 def main():
     os.makedirs(PACKS, exist_ok=True)
-    entries, problems = [], []
+    entries, problems, written = [], [], {}
     for folder in sorted(os.listdir(MODS)):
         source = os.path.join(MODS, folder)
         if not os.path.isdir(source):
@@ -43,6 +45,9 @@ def main():
             return 1
         notes, pictures, wrong = changes.read(folder)
         problems += wrong
+        page, wrong = pages.read(folder, manifest)
+        problems += wrong
+        written[folder] = pages.written(folder, manifest, page)
         description = manifest.get("description", "")
         entry = {
             "id": manifest["id"],
@@ -63,6 +68,7 @@ def main():
             entry["notes"] = notes
         if pictures:
             entry["pictures"] = pictures
+        entry["page"] = page
         entries.append(entry)
         print(f"{folder}: {manifest['id']} {manifest.get('version', '')} ({len(data) // 1024} KiB), notes in {', '.join(notes) or 'no language'}, {len(pictures)} pictures")
     for line in problems:
@@ -72,6 +78,11 @@ def main():
     with open(os.path.join(ROOT, "index.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"format": 1, "mods": entries}, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    shutil.rmtree(os.path.join(ROOT, "m"), ignore_errors=True)
+    for folder, text in written.items():
+        os.makedirs(os.path.join(ROOT, "m", folder))
+        with open(os.path.join(ROOT, "m", folder, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
     return 0
 
 

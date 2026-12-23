@@ -3,13 +3,14 @@
 Mods for **[KoHs Bedrock](https://kerlycanelita.github.io/kohs-bedrock/)**, the KoHs client for
 Minecraft Bedrock (Windows, 1.26.60). Each mod is a small script in [Rhai](https://rhai.rs) or
 [Luau](https://luau.org) written against the **KoHs API 2**: it reads the game, draws on the HUD or
-on its own page of the K menu, and changes what the API lets it change. Players download a
-`.kohsmod` here; makers share theirs here; and the client looks here to tell a player that a mod of
-theirs has a newer version.
+on its own page of the K menu, and changes what the API lets it change. Makers share theirs here,
+players get them on **[the website](https://kerlycanelita.github.io/kohs-bedrock-mod-hub/)**, which
+shows what is in this repository, and the client looks here to tell a player that a mod of theirs has
+a newer version.
 
 ## Get a mod
 
-1. Download its `.kohsmod` from [`packs/`](packs).
+1. Download it from [its page](https://kerlycanelita.github.io/kohs-bedrock-mod-hub/).
 2. Put it in your mods folder: `%LOCALAPPDATA%\KoHs Bedrock\mods`. The KoHs Bedrock launcher opens
    it for you: **Mods → MODS FOLDER**.
 3. Switch it on in the launcher (**Mods**) or in the game (press **K**, then **MODS**). Its options
@@ -36,7 +37,16 @@ Everything the API offers, in Rhai and in Luau, with the manifest, the limits an
 ## Share yours
 
 Send a pull request with your mod's folder in `mods/`: see [CONTRIBUTING.md](CONTRIBUTING.md). Every
-mod is read by a person before it goes in.
+mod is read by a person before it goes in. Once it is in, the website shows it by itself, with a page
+of its own.
+
+## The website
+
+It is this repository, served as it is: `index.html`, `site/` and a page for each mod in `m/`, which
+`tools/build-index.py` writes. It reads `index.json`, the notes in `changes/`, and from GitHub how
+many times each release was downloaded and the profile of who made it. After approving a mod or a
+version, `tools/releases.py` puts it in a release, which is what counts its downloads. It is a beta,
+on free hosting.
 
 ## Fair play
 

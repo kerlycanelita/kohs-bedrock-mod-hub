@@ -6,10 +6,12 @@
    its sounds and pictures, nothing else). The folder's name is your mod's name in lowercase, with
    dashes.
 3. **Say what it brings** in `changes/<the same folder>/CHANGELOG.md` (see below).
-4. **Pack it and list it**: `py -3 tools/build-index.py` packs every mod into `packs/` and writes
-   `index.json`.
-5. **Check it**: `py -3 tools/check.py` must say `0 problems`. The pull request runs the same check.
-6. **Add it to the table** in `README.md` and open the pull request, saying what the mod does and how
+4. **Give it a page** on [the website](https://kerlycanelita.github.io/kohs-bedrock-mod-hub/), in that
+   same folder of `changes/` (see below).
+5. **Pack it and list it**: `py -3 tools/build-index.py` packs every mod into `packs/`, writes
+   `index.json` and makes the page.
+6. **Check it**: `py -3 tools/check.py` must say `0 problems`. The pull request runs the same check.
+7. **Add it to the table** in `README.md` and open the pull request, saying what the mod does and how
    you tested it.
 
 ## What a mod here must be
@@ -24,6 +26,22 @@
   over another.
 - **Yours**: your own code and sounds, or ones you have the right to share (say whose they are).
 - **Light**: within the client's limits (256 files, 4 MB, 2 MB a sound).
+
+## Its page
+
+All of it goes in `changes/<folder>/`, and all of it can be left out:
+
+- `page.json`: `{"tags": ["hud"], "color": "#ffd24a", "github": "your-account"}`. Up to four tags, of
+  `crystals`, `combat`, `inventory`, `hud`, `effects`, `sound`, `utility` and `example`; the colour its
+  page takes, not a dark one; and your GitHub account: the page shows your picture, your name, your
+  bio and the links of your profile, as GitHub says them that day.
+- `ABOUT.md`, and `ABOUT.es.md` in Spanish: what it does and how it is used, in Markdown like the notes.
+  Links go to `https` only.
+- `icon.png`: square, 512 pixels at most. Without it, the page shows the `icon.png` of your mod.
+- A `clip.mp4` beside a `clip.gif` that your words show: the website plays it in the GIF's place, 8 MB
+  at most.
+
+The page also lists your mod's options by itself, from its manifest.
 
 ## Updating your mod
 

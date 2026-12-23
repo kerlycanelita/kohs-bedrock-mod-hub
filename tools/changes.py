@@ -46,11 +46,11 @@ def piece(path):
     return data, {"file": path, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def read(folder):
-    """The notes and the pictures of a mod for index.json, and what is wrong with them."""
+def read(folder, names=NOTES):
+    """The notes and the pictures of a mod for index.json, and what is wrong with them. (`pages` reads its description so too.)"""
     base = f"changes/{folder}"
     notes, pictures, problems = {}, {}, []
-    for lang, name in NOTES.items():
+    for lang, name in names.items():
         path = f"{base}/{name}"
         if not os.path.isfile(os.path.join(ROOT, path)):
             continue

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-mod="{{FOLDER}}" data-color="{{COLOR}}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://avatars.githubusercontent.com; media-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{NAME}} · KoHs Mods</title>
+<meta name="description" content="{{ABOUT}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KoHs Bedrock Mods">
+<meta property="og:title" content="{{NAME}} · KoHs Mods">
+<meta property="og:description" content="{{ABOUT}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{PICTURE}}">
+<meta property="og:image:width" content="{{WIDE}}">
+<meta property="og:image:height" content="{{TALL}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="{{COLOR}}">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="../../site/img/favicon.png">
+<link rel="preload" href="../../site/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../site/fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/site.css">
+<script type="module" src="../../site/mod.js"></script>
+</head>
+<body>
+<a class="skip" href="#about" data-t="skip">Skip to content</a>
+<canvas id="geode" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="brand" href="../../"><img src="../../site/img/favicon.png" width="40" height="40" alt=""><b>KoHs</b><span>Mods</span><em>beta</em></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="places"><span data-t="menu">Menu</span></button>
+  <nav id="places">
+    <a href="../../" data-t="mods">Mods</a>
+    <a href="../../#make" data-t="make">Make one</a>
+    <a href="https://kerlycanelita.github.io/kohs-bedrock/" data-t="client">The client</a>
+    <a href="../../#donate" data-t="donate">Donate</a>
+  </nav>
+  <div class="aside">
+    <a class="plain" href="https://discord.gg/9t2VxEF7UU" target="_blank" rel="noopener">Discord</a>
+    <button type="button" class="lang" data-t="lang">Español</button>
+    <a class="solid small" href="https://kerlycanelita.github.io/kohs-bedrock/#install" data-t="get">Download the client</a>
+  </div>
+</header>
+
+<main class="mod">
+  <p class="back"><a href="../../" data-t="back">All the mods</a></p>
+  <header class="head">
+    <img class="icon" src="../../site/img/book.png" width="168" height="168" alt="">
+    <div>
+      <h1>{{NAME}}</h1>
+      <p class="by"></p>
+      <p class="desc">{{ABOUT}}</p>
+      <p class="tags"></p>
+      <p class="acts"><a class="solid" href="../../packs/{{FOLDER}}.kohsmod">Download</a><small></small></p>
+    </div>
+  </header>
+  <div class="cols">
+    <article>
+      <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" aria-controls="about" data-t="about">What it is</button><button type="button" role="tab" id="t2" aria-controls="changes" data-t="changes">What changed</button><button type="button" role="tab" id="t3" aria-controls="versions" data-t="versions">Versions</button></div>
+      <section id="about" role="tabpanel" aria-labelledby="t1">
+        <div class="words"></div>
+        <div class="options" hidden><h2></h2><dl></dl></div>
+      </section>
+      <section id="changes" role="tabpanel" aria-labelledby="t2" hidden><div class="words"></div></section>
+      <section id="versions" role="tabpanel" aria-labelledby="t3" hidden><div class="words"></div></section>
+    </article>
+    <aside>
+      <section class="how">
+        <h2 data-t="install">How to install it</h2>
+        <ol>
+        <li data-t="i1">Download it.</li>
+        <li data-t="i2">In the launcher, open <b>Mods</b> and press <b>MODS FOLDER</b>. Drop the file in that folder.</li>
+        <li data-t="i3">Switch it on there, or in the game: press <b>K</b>, then <b>MODS</b>. There is nothing to restart.</li>
+      </ol>
+        <p data-t="need">You need <a href="https://kerlycanelita.github.io/kohs-bedrock/#install">KoHs Bedrock</a> and Minecraft 1.26.60 on Windows.</p>
+      </section>
+      <section class="maker">
+        <h2 data-t="maker">Who made it</h2>
+        <div class="who"></div>
+        <p class="bio"></p>
+        <p class="links"></p>
+        <p class="from"></p>
+      </section>
+      <section class="facts">
+        <h2 data-t="details">Details</h2>
+        <dl></dl>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <p class="links"><a href="https://discord.gg/9t2VxEF7UU" target="_blank" rel="noopener">Discord</a><a href="https://kerlycanelita.github.io/kohs-bedrock/">KoHs Bedrock</a><a href="https://kerlycanelita.github.io/kohs-bedrock/api.html" data-t="api">The API</a><a href="https://github.com/kerlycanelita/kohs-bedrock-mod-hub" target="_blank" rel="noopener">GitHub</a></p>
+  <p data-t="legal">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. The item pictures belong to Mojang. Each mod belongs to its author.</p>
+</footer>
+</body>
+</html>

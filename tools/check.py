@@ -11,6 +11,7 @@ import sys
 
 import changes
 import packs
+import pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID = re.compile(r"^[a-z0-9_]{3,40}$")
@@ -80,6 +81,9 @@ def main():
     for name in sorted(os.listdir(os.path.join(ROOT, "packs"))):
         if name.removesuffix(".kohsmod") not in folders:
             problems.append(f"packs/{name} is the pack of no mod here")
+    for name in sorted(os.listdir(os.path.join(ROOT, "m"))) if os.path.isdir(os.path.join(ROOT, "m")) else []:
+        if name not in folders:
+            problems.append(f"m/{name} is the page of no mod here: run tools/build-index.py")
     for folder, m in manifests.items():
         entry = listed.get(f"mods/{folder}")
         if not entry or not m:
@@ -95,6 +99,16 @@ def main():
             problems.append(f"changes/{folder}/CHANGELOG.md has no part for {m.get('version')} (a heading: ## {m.get('version')})")
         if not wrong and (entry.get("notes", {}) != notes or entry.get("pictures", []) != pictures):
             problems.append(f"index.json is out of date for changes/{folder}: run tools/build-index.py")
+        # Its page on the website.
+        page, wrong = pages.read(folder, m)
+        problems += wrong
+        try:
+            with open(os.path.join(ROOT, "m", folder, "index.html"), encoding="utf-8", newline="") as f:
+                there = f.read()
+        except OSError:
+            there = None
+        if not wrong and (entry.get("page") != page or there != pages.written(folder, m, page)):
+            problems.append(f"m/{folder}/ or index.json is out of date for its page: run tools/build-index.py")
         # What players get is the pack: it has to be what is reviewed here, byte for byte, and what the list says of it.
         where = f"packs/{folder}.kohsmod"
         try:
