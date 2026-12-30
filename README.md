@@ -24,8 +24,6 @@ version you had is kept in the folder `previous`.
 | --- | --- | --- | --- |
 | [KoHs Crystal Tweaks](mods/kohs-crystal-tweaks) ([changes](changes/kohs-crystal-tweaks/CHANGELOG.md)) | 1.2 | KoHs | The end crystal your way: its three layers painted over the texture or solid, how it spins and floats, and the sound of its explosion, with no resource pack. |
 | [KoHs Death Effects](mods/kohs-death-effects) ([changes](changes/kohs-death-effects/CHANGELOG.md)) | 0.5 | KoHs | The Java mod's Ragdoll: whoever dies leaves a loose body that flies the way they were hit, with their skin and armour. Experimental. |
-| [KoHs Inventory Tweaks](mods/kohs-inventory-tweaks) ([changes](changes/kohs-inventory-tweaks/CHANGELOG.md)) | 1.3 | KoHs | The inventory and containers your way: their size, the colour painted over their panels and slots (never the items) and a plate with their name. |
-| [FPS & Totems](mods/fps-totems) | 1.0 | KoHs | An FPS counter and your totems in a corner: the example mod of the KoHs API. |
 
 The full list, with each file's size and SHA-256, is [`index.json`](index.json).
 

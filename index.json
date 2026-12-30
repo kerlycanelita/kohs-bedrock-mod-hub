@@ -2,41 +2,6 @@
   "format": 1,
   "mods": [
     {
-      "id": "kohs_fps",
-      "name": "FPS & Totems",
-      "version": "1.0",
-      "author": "KoHs",
-      "description": "An FPS counter and your totems in a corner: the example mod of the KoHs API.",
-      "api": 1,
-      "source": "mods/fps-totems",
-      "file": "packs/fps-totems.kohsmod",
-      "size": 1080,
-      "sha256": "e6fb4872b8e5ee6458983969c5ed4274ec8dd3047af502109d11673d9fb20939",
-      "content": "6f11b8ab24e9282349e1f631cabf70710651b5435b7794d2c6035fbae0398f28",
-      "notes": {
-        "en": {
-          "file": "changes/fps-totems/CHANGELOG.md",
-          "size": 129,
-          "sha256": "4bf2fb2fd018b2f063ac739e234818d50239368ee4dff11c4a96b5ee6d988369"
-        }
-      },
-      "page": {
-        "tags": [
-          "hud",
-          "example"
-        ],
-        "color": "#ffd24a",
-        "github": "kerlycanelita",
-        "icon": "changes/fps-totems/icon.png",
-        "about": {
-          "en": "changes/fps-totems/ABOUT.md",
-          "es": "changes/fps-totems/ABOUT.es.md"
-        },
-        "updated": "2026-12-10",
-        "script": "Rhai"
-      }
-    },
-    {
       "id": "kohs_crystal_tweaks",
       "name": "KoHs Crystal Tweaks",
       "version": "1.2",
@@ -161,63 +126,6 @@
         "picture": "changes/kohs-death-effects/page.jpg",
         "updated": "2026-12-22",
         "script": "Luau"
-      }
-    },
-    {
-      "id": "kohs_inventory_tweaks",
-      "name": "KoHs Inventory Tweaks",
-      "version": "1.3",
-      "author": "KoHs",
-      "description": "The inventory and containers your way: their size, the colour painted over their panels and slots (never the items) and a plate with their name, at once.",
-      "api": 1,
-      "source": "mods/kohs-inventory-tweaks",
-      "file": "packs/kohs-inventory-tweaks.kohsmod",
-      "size": 4623,
-      "sha256": "4862cb80e89b813bc04522396b8d1887de118c59f8e215a586fbccbb31d70bca",
-      "content": "fa6bb2d58f261a1e4e36cb87c73b015c09d5d1dbaff7b75950001f620f628823",
-      "description_es": "El inventario y los contenedores a tu gusto: su tamaño, el color de sus paneles y casillas (nunca los objetos) y una placa con su nombre.",
-      "notes": {
-        "en": {
-          "file": "changes/kohs-inventory-tweaks/CHANGELOG.md",
-          "size": 543,
-          "sha256": "3ac08cb0b60be3a7a2cd30966271b1c2b312d836f6172970e6a173f553c536f1"
-        },
-        "es": {
-          "file": "changes/kohs-inventory-tweaks/CHANGELOG.es.md",
-          "size": 556,
-          "sha256": "1804403cf1b2baece7b4e7f856edbe66f83ea748070fd27ced93d060c580c8f7"
-        }
-      },
-      "pictures": [
-        {
-          "file": "changes/kohs-inventory-tweaks/page.png",
-          "size": 29779,
-          "sha256": "77a8b8af793e2cab4ddf8186c45c276c51c843a2a0a288ea1ce83b667994a36c",
-          "width": 884,
-          "height": 389
-        },
-        {
-          "file": "changes/kohs-inventory-tweaks/page.es.png",
-          "size": 30410,
-          "sha256": "c7bb3945748a83b424e7a01452bf9041edb73348a3cf4d6d7ee0863bc4abd729",
-          "width": 884,
-          "height": 389
-        }
-      ],
-      "page": {
-        "tags": [
-          "inventory"
-        ],
-        "color": "#b45cff",
-        "github": "kerlycanelita",
-        "icon": "changes/kohs-inventory-tweaks/icon.png",
-        "about": {
-          "en": "changes/kohs-inventory-tweaks/ABOUT.md",
-          "es": "changes/kohs-inventory-tweaks/ABOUT.es.md"
-        },
-        "picture": "changes/kohs-inventory-tweaks/page.png",
-        "updated": "2026-12-21",
-        "script": "Rhai"
       }
     }
   ]
