@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ID = re.compile(r"^[a-z0-9_]{3,40}$")
 MAX_TOTAL = 4 << 20
 MAX_FILES = 256
-KINDS = {"toggle", "color", "choice", "slider", "number"}
+KINDS = {"toggle", "color", "choice", "slider", "number", "key"}
 
 
 def fail(problems, where, what):
@@ -44,8 +44,8 @@ def check_mod(folder, problems, ids):
         # Words may come in both languages: {"en": ..., "es": ...}.
         if not str(value.get("en", "") if isinstance(value, dict) else value).strip():
             fail(problems, where, f"manifest.json needs a {key}" + (" in English" if isinstance(value, dict) else ""))
-    if m.get("api") not in (1, 2):
-        fail(problems, where, "api must be 1 or 2 (KoHs API)")
+    if m.get("api") not in pages.CLIENT:
+        fail(problems, where, f"api must be one of {', '.join(map(str, pages.CLIENT))} (KoHs API)")
     main = m.get("main", "main.rhai")
     if not os.path.isfile(os.path.join(path, main)):
         fail(problems, where, f"its script {main} is missing")
@@ -54,7 +54,7 @@ def check_mod(folder, problems, ids):
             fail(problems, where, f"option {opt.get('id')!r}: ids are a-z, 0-9 and _")
         kind = opt.get("type")
         if kind is not None and kind not in KINDS:
-            fail(problems, where, f"option {opt.get('id')}: type must be toggle, choice, slider, number or color")
+            fail(problems, where, f"option {opt.get('id')}: type must be toggle, choice, slider, number, color or key")
     total, count = 0, 0
     for base, _, files in os.walk(path):
         for name in files:
@@ -100,8 +100,11 @@ def main():
         if not wrong and (entry.get("notes", {}) != notes or entry.get("pictures", []) != pictures):
             problems.append(f"index.json is out of date for changes/{folder}: run tools/build-index.py")
         # Its page on the website.
-        page, wrong = pages.read(folder, m)
+        page, links, wrong = pages.read(folder, m)
         problems += wrong
+        old = [key for key, value in pages.facts(folder, m, page, links).items() if entry.get(key) != value]
+        if not wrong and old:
+            problems.append(f"index.json is out of date for {folder} ({', '.join(old)}): run tools/build-index.py")
         try:
             with open(os.path.join(ROOT, "m", folder, "index.html"), encoding="utf-8", newline="") as f:
                 there = f.read()

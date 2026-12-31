@@ -45,7 +45,7 @@ def main():
             return 1
         notes, pictures, wrong = changes.read(folder)
         problems += wrong
-        page, wrong = pages.read(folder, manifest)
+        page, links, wrong = pages.read(folder, manifest)
         problems += wrong
         written[folder] = pages.written(folder, manifest, page)
         description = manifest.get("description", "")
@@ -68,6 +68,7 @@ def main():
             entry["notes"] = notes
         if pictures:
             entry["pictures"] = pictures
+        entry.update(pages.facts(folder, manifest, page, links))
         entry["page"] = page
         entries.append(entry)
         print(f"{folder}: {manifest['id']} {manifest.get('version', '')} ({len(data) // 1024} KiB), notes in {', '.join(notes) or 'no language'}, {len(pictures)} pictures")

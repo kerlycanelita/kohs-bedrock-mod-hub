@@ -1,7 +1,8 @@
 """What the website says of a mod besides its pack, all of it in `changes/<folder>/` and none of it needed:
 
-- `page.json`: its tags (`TAGS`), the colour its page takes and who made it on GitHub, whose picture, words and links the page
-  asks GitHub for: {"tags": ["effects"], "color": "#ff4f70", "github": "kerlycanelita"}
+- `page.json`: its tags (`TAGS`), the colour its page takes, who made it on GitHub, whose picture, words and links the page
+  asks GitHub for, and other places of theirs (`LINKS`): {"tags": ["effects"], "color": "#ff4f70", "github": "kerlycanelita",
+  "links": {"discord": "https://discord.gg/..."}}
 - `ABOUT.md`, and `ABOUT.es.md` in Spanish: what it is, with pictures as in the notes
 - `icon.png`: its icon, square; without it, the `icon.png` of the mod itself
 - `<name>.mp4` beside a `<name>.gif`: the site plays the film in the GIF's place
@@ -21,6 +22,34 @@ SITE = "https://kerlycanelita.github.io/kohs-bedrock-mod-hub/"
 TAGS = ["crystals", "combat", "inventory", "hud", "effects", "sound", "utility", "example"]
 ABOUT = {"en": "ABOUT.md", "es": "ABOUT.es.md"}
 MOST_FILM = 8 << 20
+REPO = "https://github.com/kerlycanelita/kohs-bedrock-mod-hub"
+# What a mod may lead to besides its page, its source and its maker's GitHub, by name.
+LINKS = ["website", "discord", "youtube", "tiktok", "modrinth", "donate"]
+# The first KoHs Bedrock that has each KoHs API (of the ones that anybody can still have), and the versions of Minecraft the client plays.
+CLIENT = {1: "0.4.3", 2: "0.4.3", 3: "0.9.0"}
+MINECRAFT = ["26.70", "26.60"]
+
+
+def good_link(url):
+    """An address the client opens: https, a name with a dot, and nothing that is not in a plain address."""
+    return isinstance(url, str) and len(url) <= 200 and re.fullmatch(r"https://[a-z0-9-]+(\.[a-z0-9-]+)+(/[A-Za-z0-9._~/?=&%+@-]*)?", url) is not None
+
+
+def facts(folder, manifest, page, links):
+    """What the client's window of mods tells of one before it is installed: what it needs, where it leads and its icon, with its size and its SHA-256."""
+    import hashlib
+
+    api = manifest.get("api", 1)
+    out = {"needs": {"api": api, "client": CLIENT.get(api, "")}, "minecraft": MINECRAFT,
+           "links": {"page": f"{SITE}m/{folder}/", "source": f"{REPO}/tree/main/mods/{folder}"}}
+    if page.get("github"):
+        out["links"]["github"] = f"https://github.com/{page['github']}"
+    out["links"].update(links)
+    if page.get("icon"):
+        with open(os.path.join(ROOT, page["icon"]), "rb") as f:
+            data = f.read()
+        out["icon"] = {"file": page["icon"], "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+    return out
 
 
 def bright(color):
@@ -35,7 +64,7 @@ def words(value, lang):
 
 
 def read(folder, manifest):
-    """The mod's `page` for index.json, and what is wrong with it."""
+    """The mod's `page` for index.json, its links, and what is wrong with it."""
     base, page, problems = f"changes/{folder}", {}, []
     at = os.path.join(ROOT, base)
     try:
@@ -58,6 +87,10 @@ def read(folder, manifest):
             problems.append(f"{base}/page.json: {color} is too dark for the site: choose a lighter one")
         else:
             page["color"] = color.lower()
+    links = said.get("links", {})
+    if not isinstance(links, dict) or any(k not in LINKS or not good_link(v) for k, v in links.items()):
+        problems.append(f"{base}/page.json: links are of {', '.join(LINKS)}, each an https address")
+        links = {}
     who = said.get("github")
     if who is not None:
         if isinstance(who, str) and re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", who):
@@ -96,7 +129,7 @@ def read(folder, manifest):
     except OSError:
         pass
     page["script"] = "Luau" if str(manifest.get("main", "main.rhai")).endswith((".luau", ".lua")) else "Rhai"
-    return page, problems
+    return page, links, problems
 
 
 def written(folder, manifest, page):

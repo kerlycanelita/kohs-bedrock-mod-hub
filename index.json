@@ -42,6 +42,24 @@
           "height": 389
         }
       ],
+      "needs": {
+        "api": 1,
+        "client": "0.4.3"
+      },
+      "minecraft": [
+        "26.70",
+        "26.60"
+      ],
+      "links": {
+        "page": "https://kerlycanelita.github.io/kohs-bedrock-mod-hub/m/kohs-crystal-tweaks/",
+        "source": "https://github.com/kerlycanelita/kohs-bedrock-mod-hub/tree/main/mods/kohs-crystal-tweaks",
+        "github": "https://github.com/kerlycanelita"
+      },
+      "icon": {
+        "file": "changes/kohs-crystal-tweaks/icon.png",
+        "size": 723,
+        "sha256": "de1ce28a579ec0c906195f52e1f5e343b2435ad5e73054e1739568cbf5123fcb"
+      },
       "page": {
         "tags": [
           "crystals",
@@ -108,6 +126,24 @@
           "height": 464
         }
       ],
+      "needs": {
+        "api": 2,
+        "client": "0.4.3"
+      },
+      "minecraft": [
+        "26.70",
+        "26.60"
+      ],
+      "links": {
+        "page": "https://kerlycanelita.github.io/kohs-bedrock-mod-hub/m/kohs-death-effects/",
+        "source": "https://github.com/kerlycanelita/kohs-bedrock-mod-hub/tree/main/mods/kohs-death-effects",
+        "github": "https://github.com/kerlycanelita"
+      },
+      "icon": {
+        "file": "changes/kohs-death-effects/icon.png",
+        "size": 634,
+        "sha256": "837bac2c84381edb89f82a9e45f472d6ecfe82b86bdfe78391c60ed0540b8899"
+      },
       "page": {
         "tags": [
           "effects",

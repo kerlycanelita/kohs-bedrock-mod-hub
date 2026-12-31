@@ -1,7 +1,7 @@
 # KoHs Bedrock Mod Hub
 
 Mods for **[KoHs Bedrock](https://kerlycanelita.github.io/kohs-bedrock/)**, the KoHs client for
-Minecraft Bedrock (Windows, 1.26.60). Each mod is a small script in [Rhai](https://rhai.rs) or
+Minecraft Bedrock (Windows, 26.70 and 26.60). Each mod is a small script in [Rhai](https://rhai.rs) or
 [Luau](https://luau.org) written against the **KoHs API 2**: it reads the game, draws on the HUD or
 on its own page of the K menu, and changes what the API lets it change. Makers share theirs here,
 players get them on **[the website](https://kerlycanelita.github.io/kohs-bedrock-mod-hub/)**, which

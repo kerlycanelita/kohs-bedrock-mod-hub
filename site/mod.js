@@ -100,10 +100,14 @@ try {
     get.href = fileOf(m, versions);
     size.textContent = [m.version, weight(m.size), total ? downloads(total) : ''].filter(Boolean).join(' · ');
     facts.replaceChildren();
-    put(facts, 'Minecraft', '1.26.60, Windows');
+    if (m.minecraft?.length) put(facts, 'Minecraft', `${m.minecraft.join(T(' and ', ' y '))}, Windows`);
+    if (m.needs?.client) put(facts, 'KoHs Bedrock', T(`${m.needs.client} or newer`, `${m.needs.client} o más nuevo`));
     put(facts, T('Written in', 'Escrito en'), `${m.page.script ?? 'Rhai'}, API ${m.api}`);
     if (m.page.updated) put(facts, T('Updated', 'Actualizado'), `${day(m.page.updated)} (${ago(m.page.updated)})`);
     put(facts, T('Its code', 'Su código'), out(`https://github.com/${REPO}/tree/main/${m.source}`, 'GitHub'));
+    // What else its maker leads to, by the names `tools/pages.py` takes.
+    const more = { website: T('Website', 'Web'), discord: 'Discord', youtube: 'YouTube', tiktok: 'TikTok', modrinth: 'Modrinth', donate: T('Donate', 'Donar') };
+    for (const [key, name] of Object.entries(more)) if (/^https:\/\//.test(m.links?.[key] ?? '')) put(facts, name, out(m.links[key], new URL(m.links[key]).host));
     put(facts, T('Something fails?', '¿Algo falla?'), out('https://discord.gg/9t2VxEF7UU', T('Tell it on Discord', 'Cuéntalo en Discord')));
     put(facts, 'SHA-256', make('code', { textContent: m.sha256 }));
   };

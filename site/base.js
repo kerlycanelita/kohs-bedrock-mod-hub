@@ -23,7 +23,7 @@ const ES = {
   find: 'Buscar', sort: 'Ordenar', 'sort.new': 'Los últimos', 'sort.most': 'Los más descargados', 'sort.name': 'Por nombre', tags: 'Clases',
   install: 'Cómo se instala',
   i1: 'Descárgalo.', i2: 'En el launcher, abre <b>Mods</b> y pulsa <b>CARPETA DE MODS</b>. Suelta el archivo en esa carpeta.', i3: 'Enciéndelo ahí, o en el juego: pulsa <b>K</b> y luego <b>MODS</b>. No hace falta reiniciar.',
-  need: 'Necesitas <a href="https://kerlycanelita.github.io/kohs-bedrock/#install">KoHs Bedrock</a> y Minecraft 1.26.60 en Windows.',
+  need: 'Necesitas <a href="https://kerlycanelita.github.io/kohs-bedrock/#install">KoHs Bedrock</a> y Minecraft 26.70 o 26.60 en Windows.',
   newer: 'Cuando un mod tuyo tiene una versión nueva, su tarjeta en el menú K dice <b>ACTUALIZAR</b>.',
   'make.say': 'Escríbelo con la API, en Rhai o en Luau, pruébalo en tu juego y mándalo. Zyme lee cada uno antes de ponerlo; cuando lo aprueba, sale aquí solo.',
   'make.fair': 'Ningún mod juega por ti: la API no tiene forma de apuntar, pulsar, moverse ni colocar.', api: 'La API', send: 'Cómo mandarlo',

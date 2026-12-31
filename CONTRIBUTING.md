@@ -16,8 +16,8 @@
 
 ## What a mod here must be
 
-- **KoHs API 1 or 2**, with `id`, `name`, `version`, `author` and `description` in its manifest. Its `id`
-  is unique in this hub (3 to 40 of `a-z`, `0-9` and `_`).
+- **KoHs API 1 or 2**, or 3 for KoHs Bedrock 0.9.0 and newer, with `id`, `name`, `version`, `author` and
+  `description` in its manifest. Its `id` is unique in this hub (3 to 40 of `a-z`, `0-9` and `_`).
 - **Fair**: nothing that aims, clicks, moves, places, attacks or acts for the player, and nothing that
   sends what the player does anywhere. The API has no such calls; a mod that looks for a way around
   that is closed.
@@ -31,10 +31,13 @@
 
 All of it goes in `changes/<folder>/`, and all of it can be left out:
 
-- `page.json`: `{"tags": ["hud"], "color": "#ffd24a", "github": "your-account"}`. Up to four tags, of
+- `page.json`: `{"tags": ["hud"], "color": "#ffd24a", "github": "your-account", "links": {"discord":
+  "https://discord.gg/..."}}`. Up to four tags, of
   `crystals`, `combat`, `inventory`, `hud`, `effects`, `sound`, `utility` and `example`; the colour its
   page takes, not a dark one; and your GitHub account: the page shows your picture, your name, your
-  bio and the links of your profile, as GitHub says them that day.
+  bio and the links of your profile, as GitHub says them that day. `links` is for anything else of yours:
+  `website`, `discord`, `youtube`, `tiktok`, `modrinth` or `donate`, each an `https` address. The website
+  and the client show them as buttons.
 - `ABOUT.md`, and `ABOUT.es.md` in Spanish: what it does and how it is used, in Markdown like the notes.
   Links go to `https` only.
 - `icon.png`: square, 512 pixels at most. Without it, the page shows the `icon.png` of your mod.
@@ -42,6 +45,26 @@ All of it goes in `changes/<folder>/`, and all of it can be left out:
   at most.
 
 The page also lists your mod's options by itself, from its manifest.
+
+## What the client shows of it
+
+Players find it on the website and in the launcher, and from KoHs Bedrock 0.9.0 on in the game too: K menu,
+MODS, **FIND MODS**. What they see comes from `index.json`, the list that `tools/build-index.py` writes: your
+mod's name, its icon, who made it, its version and its day, its description, what it needs, and its links.
+**INSTALL** brings the pack to their mods folder.
+
+`index.json` is public, for whoever wants to read it from a program:
+`https://raw.githubusercontent.com/kerlycanelita/kohs-bedrock-mod-hub/main/index.json`. For each mod:
+
+| Field | What it is |
+| --- | --- |
+| `id`, `name`, `version`, `author` | as in its manifest |
+| `description`, `description_es` | in English, and in Spanish if it has it |
+| `needs` | `api`, the KoHs API it was written for, and `client`, the first KoHs Bedrock that has it |
+| `minecraft` | the versions of Minecraft it is played on |
+| `links` | `page`, `source`, `github` and whatever its maker adds |
+| `icon`, `pictures`, `notes`, `file` | files of this repository, each with its size and its SHA-256 |
+| `page` | its tags, its colour, the day of its last version and the language of its script |
 
 ## Updating your mod
 
