@@ -27,6 +27,7 @@ REPO = "https://github.com/kerlycanelita/kohs-bedrock-mod-hub"
 LINKS = ["website", "discord", "youtube", "tiktok", "modrinth", "donate"]
 # The first KoHs Bedrock that has each KoHs API (of the ones that anybody can still have), and the versions of Minecraft the client plays.
 CLIENT = {1: "0.4.3", 2: "0.4.3", 3: "0.9.0"}
+# (The client of 26.60 is 0.8.0 still, which has API 2: take the exception in `facts` out when its last one is.)
 MINECRAFT = ["26.70", "26.60"]
 
 
@@ -40,7 +41,7 @@ def facts(folder, manifest, page, links):
     import hashlib
 
     api = manifest.get("api", 1)
-    out = {"needs": {"api": api, "client": CLIENT.get(api, "")}, "minecraft": MINECRAFT,
+    out = {"needs": {"api": api, "client": CLIENT.get(api, "")}, "minecraft": [v for v in MINECRAFT if (v, api) != ("26.60", 3)],
            "links": {"page": f"{SITE}m/{folder}/", "source": f"{REPO}/tree/main/mods/{folder}"}}
     if page.get("github"):
         out["links"]["github"] = f"https://github.com/{page['github']}"

@@ -1,13 +1,13 @@
 {
   "id": "kohs_crystal_tweaks",
   "name": "KoHs Crystal Tweaks",
-  "version": "1.2",
+  "version": "1.3",
   "author": "KoHs",
   "description": {
-    "en": "The end crystal your way: its three layers painted or solid, how it spins and floats, and the sound of its explosion. No resource pack.",
-    "es": "El cristal del End a tu gusto: sus tres capas pintadas sobre la textura o sólidas, cómo gira y flota, y el sonido de su explosión, sin paquete de recursos."
+    "en": "The end crystal your way: six styles of glow, its three layers painted or solid, how it spins and floats, and the sound of its explosion.",
+    "es": "El cristal del End a tu gusto: seis estilos de brillo, sus tres capas pintadas o sólidas, cómo gira y flota, y el sonido de su explosión."
   },
-  "api": 1,
+  "api": 3,
   "main": "main.rhai",
   "options": [
     { "id": "paint", "name": { "en": "Paint the crystal", "es": "Pintar el cristal" }, "choices": { "en": ["Off", "Texture", "Solid"], "es": ["No", "Textura", "Sólida"] }, "default": 1 },
@@ -15,6 +15,13 @@
     { "id": "inner", "name": { "en": "Inner glass colour", "es": "Color del vidrio interior" }, "type": "color", "default": "#8932B8" },
     { "id": "outer", "name": { "en": "Outer glass colour", "es": "Color del vidrio exterior" }, "type": "color", "default": "#F9FFFE" },
     { "id": "cover", "name": { "en": "Colour strength", "es": "Intensidad del color" }, "min": 10, "max": 100, "step": 5, "default": 80 },
+    { "id": "glow", "name": { "en": "Glow", "es": "Brillo" }, "choices": { "en": ["None", "Light", "Heartbeat", "Aurora", "Orbits", "Storm", "Souls"], "es": ["Ninguno", "Luz", "Latido", "Aurora", "Órbitas", "Tormenta", "Almas"] }, "default": 1 },
+    { "id": "glow_color", "name": { "en": "Glow colour", "es": "Color del brillo" }, "type": "color", "default": "#B45CFF" },
+    { "id": "glow_second", "name": { "en": "Second glow colour", "es": "Segundo color del brillo" }, "type": "color", "default": "#4060FF" },
+    { "id": "glow_power", "name": { "en": "Glow strength", "es": "Fuerza del brillo" }, "min": 1, "max": 100, "step": 1, "default": 50 },
+    { "id": "glow_size", "name": { "en": "Glow size", "es": "Tamaño del brillo" }, "min": 1, "max": 100, "step": 1, "default": 50 },
+    { "id": "glow_speed", "name": { "en": "Glow speed", "es": "Velocidad del brillo" }, "min": 0, "max": 300, "step": 10, "default": 100 },
+    { "id": "glow_ground", "name": { "en": "Light on the ground", "es": "Luz en el suelo" }, "min": 0, "max": 100, "step": 5, "default": 50 },
     { "id": "spin", "name": { "en": "Spin speed", "es": "Velocidad de giro" }, "min": 0, "max": 300, "step": 10, "default": 100 },
     { "id": "float_speed", "name": { "en": "Float speed", "es": "Velocidad al flotar" }, "min": 0, "max": 300, "step": 10, "default": 100 },
     { "id": "float_height", "name": { "en": "Float height", "es": "Altura al flotar" }, "min": 0, "max": 200, "step": 10, "default": 100 },

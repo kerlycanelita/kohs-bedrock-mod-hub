@@ -1,5 +1,21 @@
 # KoHs Crystal Tweaks
 
+## 1.3 (2026-12-31)
+
+**Seis brillos para tus cristales, de liiiiil.**
+
+![Los seis brillos: Luz, Latido, Aurora, Órbitas, Tormenta y Almas](glows.gif)
+
+### Nuevo
+
+- **Brillo**: Luz, Latido, Aurora, Órbitas, Tormenta o Almas, dibujado en el mundo alrededor de cada cristal y tapado por lo que haya delante.
+- Su color, un segundo color, su fuerza, su tamaño, su velocidad y la luz que deja en el suelo.
+- Todo cambia mientras juegas, sin volver a cargar nada.
+
+### Necesita
+
+- KoHs Bedrock 0.9.0, para Minecraft 26.70.
+
 ## 1.2 (2026-12-21)
 
 **Pinta sobre la textura o en sólido; y el cristal se mueve como tú quieras.**

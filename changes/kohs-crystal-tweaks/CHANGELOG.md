@@ -1,5 +1,21 @@
 # KoHs Crystal Tweaks
 
+## 1.3 (2026-12-31)
+
+**Six glows for your crystals, by liiiiil.**
+
+![The six glows: Light, Heartbeat, Aurora, Orbits, Storm and Souls](glows.gif)
+
+### New
+
+- **Glow**: Light, Heartbeat, Aurora, Orbits, Storm or Souls, drawn in the world round every crystal, and hidden by what stands in front.
+- Its colour, a second colour, its strength, its size, its speed, and the light it leaves on the ground.
+- All of it changes while you play, with nothing to load again.
+
+### Needs
+
+- KoHs Bedrock 0.9.0, for Minecraft 26.70.
+
 ## 1.2 (2026-12-21)
 
 **Paint over the texture, or solid; and the crystal moves as you like.**

@@ -2,7 +2,7 @@
 
 Mods for **[KoHs Bedrock](https://kerlycanelita.github.io/kohs-bedrock/)**, the KoHs client for
 Minecraft Bedrock (Windows, 26.70 and 26.60). Each mod is a small script in [Rhai](https://rhai.rs) or
-[Luau](https://luau.org) written against the **KoHs API 2**: it reads the game, draws on the HUD or
+[Luau](https://luau.org) written against the **KoHs API**: it reads the game, draws on the HUD or
 on its own page of the K menu, and changes what the API lets it change. Makers share theirs here,
 players get them on **[the website](https://kerlycanelita.github.io/kohs-bedrock-mod-hub/)**, which
 shows what is in this repository, and the client looks here to tell a player that a mod of theirs has
@@ -22,7 +22,7 @@ version you had is kept in the folder `previous`.
 
 | Mod | Version | Author | What it does |
 | --- | --- | --- | --- |
-| [KoHs Crystal Tweaks](mods/kohs-crystal-tweaks) ([changes](changes/kohs-crystal-tweaks/CHANGELOG.md)) | 1.2 | KoHs | The end crystal your way: its three layers painted over the texture or solid, how it spins and floats, and the sound of its explosion, with no resource pack. |
+| [KoHs Crystal Tweaks](mods/kohs-crystal-tweaks) ([changes](changes/kohs-crystal-tweaks/CHANGELOG.md)) | 1.3 | KoHs | The end crystal your way: six styles of glow, its three layers painted or solid, how it spins and floats, and the sound of its explosion. For 26.70. |
 | [KoHs Death Effects](mods/kohs-death-effects) ([changes](changes/kohs-death-effects/CHANGELOG.md)) | 0.5 | KoHs | The Java mod's Ragdoll: whoever dies leaves a loose body that flies the way they were hit, with their skin and armour. Experimental. |
 
 The full list, with each file's size and SHA-256, is [`index.json`](index.json).

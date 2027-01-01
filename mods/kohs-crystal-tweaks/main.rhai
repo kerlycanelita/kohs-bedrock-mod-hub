@@ -1,10 +1,10 @@
-// KoHs Crystal Tweaks, a mod of KoHs Bedrock (KoHs API 1).
+// KoHs Crystal Tweaks, a mod of KoHs Bedrock (KoHs API 3).
 //
 // The end crystal to your taste, drawn and played by the game itself over any resource pack: the
 // colours of its three layers (the core, the inner glass and the outer glass), painted over the game's
-// texture or solid, how fast it spins and floats, and the sound of its explosion. Its page in the K menu
-// shows the crystal in a castle window at night, moving as it moves in the game, with every choice on it
-// at once. The glow went in 1.2 (2026-12-21): the game drew it as a white box.
+// texture or solid, the light it gives (six styles, since 1.3), how fast it spins and floats, and the
+// sound of its explosion. Its page in the K menu shows the crystal in a castle window at night, moving
+// and shining as it does in the game, with every choice on it at once.
 
 
 // What the mod sets in the game ------------------------------------------------------------------
@@ -23,6 +23,9 @@ fn on_load() {
     this.spin_phase = 0.0;
     this.bob_phase = 0.0;
     this.open_sound = 1.0;
+    this.face = 1;
+    this.open_glow = 1.0;
+    this.dye = 0;
     this.colors_key = "";
     this.still_key = "";
     this.put_crystal();
@@ -38,7 +41,9 @@ fn on_tick() {
 fn put_crystal() {
     let tint = option("paint") > 0;
     let sound = option("sound");
-    let key = `${tint} ${option("paint")} ${option("core")} ${option("inner")} ${option("outer")} ${option("cover")} ${option("spin")} ${option("float_speed")} ${option("float_height")} ${sound} ${option("volume")}`;
+    let glows = option("glow");
+    let light = `${glows} ${option("glow_color")} ${option("glow_second")} ${option("glow_power")} ${option("glow_size")} ${option("glow_speed")} ${option("glow_ground")}`;
+    let key = light + `${tint} ${option("paint")} ${option("core")} ${option("inner")} ${option("outer")} ${option("cover")} ${option("spin")} ${option("float_speed")} ${option("float_height")} ${sound} ${option("volume")}`;
     if key == this.applied {
         return;
     }
@@ -48,6 +53,20 @@ fn put_crystal() {
         crystal_colors(option("core") + strength, option("inner") + strength, option("outer") + strength);
     } else if !first {
         crystal_colors("", "", "");
+    }
+    // Its light: 50 on a slider is as it was made, in the game and here.
+    if glows > 0 {
+        glow("ender_crystal", #{
+            style: glow_styles()[glows - 1],
+            color: option("glow_color"),
+            second: option("glow_second"),
+            power: option("glow_power") / 50.0,
+            size: option("glow_size") / 50.0,
+            speed: option("glow_speed") / 100.0,
+            ground: option("glow_ground") / 100.0,
+        });
+    } else if !first {
+        glow("ender_crystal", ());
     }
     // As times the game's own: 100 % is how the game moves it.
     crystal_motion(option("spin") / 100.0, option("float_speed") / 100.0, option("float_height") / 100.0);
@@ -95,6 +114,22 @@ fn sound_hints() {
         tr("It bursts and rolls like a storm.", "Estalla y rueda como tormenta."),
         tr("Glass bursting into shards.", "Vidrio que estalla en esquirlas."),
         tr("A deep blow with a metal echo.", "Un golpe hondo con eco de metal."),
+    ]
+}
+
+fn glow_names() {
+    [tr("None", "Ninguno"), tr("Light", "Luz"), tr("Heartbeat", "Latido"), tr("Aurora", "Aurora"), tr("Orbits", "Órbitas"), tr("Storm", "Tormenta"), tr("Souls", "Almas")]
+}
+
+fn glow_hints() {
+    [
+        tr("The crystal gives no light.", "El cristal no da luz."),
+        tr("Its frames shine.", "Sus marcos brillan."),
+        tr("It beats, and a ring opens.", "Late, y se abre un aro."),
+        tr("Curtains of light round it.", "Cortinas de luz a su alrededor."),
+        tr("Embers go round it.", "Brasas que lo rodean."),
+        tr("Small bolts jump off it.", "Le saltan pequeños rayos."),
+        tr("Souls rise from under it.", "Almas que suben desde el suelo."),
     ]
 }
 
@@ -175,10 +210,133 @@ fn glass_colors(c) {
     }
 }
 
-// The left wing: how the crystal is painted (not at all, over the game's texture, or solid), then,
-// hanging from it, the three layers, the chosen layer's dyes and, over the texture, how strongly the
-// colour covers it.
+// The left wing has two faces, its light and its paint, by their names at its top.
 fn left_wing(ui, x, w, h, now, dt) {
+    let names = [tr("Paint", "Pintura"), tr("Glow", "Brillo")];
+    let half = w / 2.0;
+    for j in 0..2 {
+        let bx = x + j.to_float() * half;
+        if ui.clicked(bx, 0.0, half, 38.0) {
+            this.face = j;
+        }
+        let words = "dim";
+        if this.face == j {
+            words = "violet";
+        } else if ui.hover(bx, 0.0, half, 38.0) {
+            words = "text";
+        }
+        ui.title(bx + half / 2.0, 0.0, names[j], words, "center", half - 10.0);
+    }
+    ui.line(x, 36.0, x + w, 36.0, "#3A3543", 1.0);
+    let at = x + this.face.to_float() * half;
+    ui.line(at, 36.0, at + half, 36.0, "#B45CFF", 2.0);
+    if this.face == 1 {
+        this.glow_face(ui, x, w, h, now, dt);
+    } else {
+        this.paint_face(ui, x, w, h, now, dt);
+    }
+}
+
+// Its light: the style, and hanging from it the two colours and how strong, how large, how fast it is and
+// how much of it falls on the ground.
+fn glow_face(ui, x, w, h, now, dt) {
+    let style = ui.value("glow");
+    let names = glow_names();
+    let hints = glow_hints();
+    let cw = (w - 16.0) / 3.0;
+    let y = heading_height() + 6.0;
+    let hint = hints[style];
+    for j in 0..7 {
+        // The six styles in two rows, and none under them, all the way across.
+        let k = j - 1;
+        let bx = x;
+        let by = y + 72.0;
+        let bw = w;
+        if j > 0 {
+            bx = x + (k % 3).to_float() * (cw + 8.0);
+            by = y + (k / 3).to_float() * 36.0;
+            bw = cw;
+        }
+        if ui.clicked(bx, by, bw, 30.0) && style != j {
+            ui.set("glow", j);
+            style = j;
+            this.pulse = now;
+            this.pulsed = 5;
+        }
+        let lit = 0.0;
+        let words = "muted";
+        if style == j {
+            lit = 1.0;
+            words = "text";
+        }
+        if ui.hover(bx, by, bw, 30.0) {
+            words = "text";
+            hint = hints[j];
+        }
+        ui.plate(bx, by, bw, 30.0, lit);
+        ui.small(bx + bw / 2.0, by + 5.0, names[j], words, "center", bw - 12.0);
+    }
+    let want = 0.0;
+    if style > 0 {
+        want = 1.0;
+    }
+    this.open_glow = approach(this.open_glow, want, dt);
+    let top = y + 106.0;
+    ui.small(x, top, hint, "muted", "left", w);
+    let open = this.open_glow;
+    if open <= 0.0 {
+        return;
+    }
+    let inset = 22.0;
+    let inner = w - inset;
+    let dyes = top + 26.0;
+    let grid = dyes + 34.0;
+    let bars = grid + ui.colors_height(inner) + 6.0;
+    let step = clampf((h - bars) / 4.0, 34.0, ui.slider_height + 6.0);
+    branch(ui, x + 8.0, dyes - 4.0, [dyes + 14.0, grid + 12.0, bars + 20.0], open);
+    let r = reveal(open, 0.0);
+    if r > 0.0 {
+        let left = x + inset - (1.0 - r) * 18.0;
+        let both = [tr("Colour", "Color"), tr("Second colour", "Segundo color")];
+        let ids = ["glow_color", "glow_second"];
+        let bw = (inner - 8.0) / 2.0;
+        for j in 0..2 {
+            let bx = left + j.to_float() * (bw + 8.0);
+            if ui.clicked(bx, dyes, bw, 30.0) {
+                this.dye = j;
+            }
+            let lit = 0.0;
+            let words = "muted";
+            if this.dye == j {
+                lit = 1.0;
+                words = "text";
+            }
+            ui.plate(bx, dyes, bw, 30.0, lit);
+            ui.small(bx + bw / 2.0, dyes + 3.0, both[j], words, "center", bw - 12.0);
+            ui.rect(bx + 8.0, dyes + 25.0, bw - 16.0, 3.0, ui.value(ids[j]));
+        }
+        let r = reveal(open, 1.0);
+        if r > 0.0 && ui.colors(x + inset - (1.0 - r) * 18.0, grid, inner, ids[this.dye]) {
+            this.pulse = now;
+            this.pulsed = 5;
+        }
+    }
+    let r = reveal(open, 2.0);
+    if r > 0.0 {
+        let at = bars;
+        for id in ["glow_power", "glow_size", "glow_speed", "glow_ground"] {
+            if at + ui.slider_height <= h + 4.0 {
+                ui.slider(x + inset - (1.0 - r) * 18.0, at, inner, id);
+            }
+            at += step;
+        }
+    }
+}
+
+// Its paint: how the crystal is painted (not at all, over the game's texture, or solid), then, hanging
+// from it, the three layers, the chosen layer's dyes and, over the texture, how strongly the colour
+// covers it.
+fn paint_face(ui, x, w, h, now, dt) {
     let paint = ui.value("paint");
     let want = 0.0;
     if paint > 0 {
@@ -191,7 +349,6 @@ fn left_wing(ui, x, w, h, now, dt) {
     let paint_h = ui.choices_height("paint");
     let fixed = heading_height() + paint_h + 34.0 + ui.colors_height(inner) + ui.slider_height;
     let g = clampf((h - fixed - 40.0) / 4.0, 6.0, 18.0);
-    heading(ui, x, 0.0, w, tr("Crystal paint", "Pintura del cristal"));
     let y = heading_height() + g * 0.5;
     if ui.choices(x, y, w, "paint") {
         this.pulse = now;
@@ -801,7 +958,7 @@ fn frame_parts(x, w, top, spring, bottom) {
 fn status(ui, cx, w, bottom) {
     let y = bottom + 14.0;
     let moved = ui.value("spin") != 100.0 || ui.value("float_speed") != 100.0 || ui.value("float_height") != 100.0;
-    if ui.value("paint") == 0 && !moved {
+    if ui.value("paint") == 0 && ui.value("glow") == 0 && !moved {
         ui.small(cx, y + 8.0, tr("The game's crystal, unchanged.", "El cristal del juego, sin cambios."), "dim", "center", w);
     } else if crystal_ready() {
         ui.small(cx, y + 8.0, tr("The game already draws your crystal.", "El juego ya dibuja tu cristal."), "green", "center", w);
